@@ -24,7 +24,8 @@ button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:tra
 button:hover{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="assets/menu.css"></head><body>
+<script src="assets/menu.js"></script>
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px 36px;margin-top:18px}
 .fig{position:relative;height:430px}.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
@@ -153,7 +154,7 @@ const EM={kp:'🤝',ka:'⚡',kr:'🧰',vp:'💎',cr:'❤️',ch:'📣',cs:'👥'
 let notes={...NOTE};try{const q=JSON.parse(localStorage.getItem(KEY+'-notes')||'{}');for(const k in NOTE)if(typeof q[k]==='string')notes[k]=q[k]}catch(e){}
 const FM=Object.fromEntries(F.map(f=>[f[0],f]));
 const field=k=>{const f=FM[k];return`<div class="v"><label for="n-${k}">${f[1]}${f[2]?`<small>${f[2]==='guess'?'<b>guess</b>':f[2]}</small>`:''}</label><span class="st"><button data-f="${k}" data-d="-1" aria-label="Less: ${f[1]}">−</button><input type="number" inputmode="decimal" id="n-${k}" min="${f[4]}" max="${f[5]}" step="any"><button data-f="${k}" data-d="1" aria-label="More: ${f[1]}">+</button></span></div>`};
-$('bmc').innerHTML=B.map(b=>`<div class="b ${b[2]}" style="background:var(--${b[0]})"><h3>${EM[b[0]]} ${b[1]}</h3><textarea id="t-${b[0]}" aria-label="${b[1]} notes" rows="4"></textarea><div class="vals">${b[3].map(field).join('')}</div><p class="o" id="o-${b[0]}"></p></div>`).join('')+'<div class="sum" id="sum"></div>';
+$('bmc').innerHTML=B.map(b=>`<div class="b ${b[2]}" id="block-${b[0]}" style="background:var(--${b[0]})"><h3>${EM[b[0]]} ${b[1]}</h3><textarea id="t-${b[0]}" aria-label="${b[1]} notes" rows="4"></textarea><div class="vals">${b[3].map(field).join('')}</div><p class="o" id="o-${b[0]}"></p></div>`).join('')+'<div class="sum" id="sum"></div>';
 for(const b of B){const t=$('t-'+b[0]),fit=()=>{if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};t.value=notes[b[0]];fit();t.addEventListener('input',()=>{notes[b[0]]=t.value;fit();try{localStorage.setItem(KEY+'-notes',JSON.stringify(notes))}catch(e){}})}
 $('bmc').addEventListener('click',e=>{const q=e.target.closest('button[data-f]');if(!q)return;const f=FM[q.dataset.f];v[f[0]]=Math.min(f[5],Math.max(f[4],+(v[f[0]]+q.dataset.d*f[6]).toFixed(2)));fill();update()});
 $('main').innerHTML=F.filter(f=>f[7]==='main').map(f=>`<div class="sl"><label for="r-${f[0]}">${f[1]}<b id="q-${f[0]}"></b></label><input type="range" id="r-${f[0]}" min="${f[4]}" max="${f[5]}" step="${f[6]}"></div>`).join('');
@@ -226,7 +227,7 @@ function makePdf(){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4',orienta
  txt("Profit is before tax and doesn't count your own time.",9);
  const t=d.getNumberOfPages();for(let i=1;i<=t;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.text(`${i} of ${t}`,i===1?285:L+W,i===1?206:290,{align:'right'})}
  return d}
-$('pdf').addEventListener('click',async()=>{const B=$('pdf'),m=$('pdfs');B.disabled=true;m.textContent='Making your PDF…';try{if(!window.jspdf)throw 0;const blob=makePdf().output('blob'),a=dls?await dls:null;if(!a){m.textContent='Saving isn’t available in this view. Open the page in Claude and try again.';return}await a.save({filename:'Delivery-Pilot-plan.pdf',data:blob});m.textContent='PDF ready.'}catch(e){m.textContent='The PDF wasn’t saved. Please try again.'}finally{B.disabled=false}});
+$('pdf').addEventListener('click',async()=>{const B=$('pdf'),m=$('pdfs');B.disabled=true;m.textContent='Making your PDF…';try{if(!window.jspdf)throw 0;const blob=makePdf().output('blob'),a=dls?await dls:null;if(a)await a.save({filename:'Delivery-Pilot-plan.pdf',data:blob});else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='Delivery-Pilot-plan.pdf';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),10000)}m.textContent='PDF ready.'}catch(e){m.textContent='The PDF wasn’t saved. Please try again.'}finally{B.disabled=false}});
 const dl=a=>a.map(([k,z])=>`<div><dt>${k}</dt><dd>${z}</dd></div>`).join('');
 function update(){C=calc();const s=C.s,g=C.g,pr=C.profit(v.x);
  $('head').textContent=C.be===Infinity?'This plan never breaks even':C.be===0?'You break even before running a session':`You break even at ${pl(C.be,'session')} a month`;

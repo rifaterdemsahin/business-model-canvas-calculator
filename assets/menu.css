@@ -1,0 +1,13 @@
+/* Scoped to #menu because the calculator has its own page-wide styles. */
+#menu{position:relative;z-index:10;display:flex;align-items:center;gap:4px;min-height:56px;padding:4px max(5vw,16px);background:var(--bg);color:var(--ink);font-size:16px}
+#menu a,#menu summary{display:flex;align-items:center;min-height:44px;margin:0;padding:0 12px;border-radius:4px;color:inherit;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
+#menu a:hover,#menu summary:hover{background:var(--soft)}
+#menu>a[aria-current],#menu .here>summary{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:7px}
+#menu details{position:relative;margin:0}
+#menu summary{list-style:none;gap:8px}#menu summary::-webkit-details-marker{display:none}
+#menu summary::after{content:"";flex:none;box-sizing:border-box;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#menu details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+#menu details>div{position:absolute;top:100%;left:0;min-width:250px;padding:6px;background:var(--bg);border:2px solid var(--ink);border-radius:6px}
+#menu details a{font-weight:500}#menu details a[aria-current]{background:var(--ch);font-weight:700}
+@media(max-width:600px){#menu{padding-inline:6px;gap:0;justify-content:space-between;font-size:14px}#menu a,#menu summary{padding:0 6px;gap:6px}#menu details{position:static}#menu details>div{left:10px;right:10px}#menu details a{padding:0 12px}}
+@media print{#menu{display:none}}
