@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Pilot Calculator</title>
+<meta name="claude:search" content="Interactive business model canvas with nine editable blocks. Change notes and numbers in any block and the profit, XY break-even chart, monthly plan, OKR progress bars and recommendations update, then save it all as a PDF. Also called a BMC, lean canvas or profit calculator. Each block has its own bright colour and emoji.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+/* VOICE work, money tool
+   IDEA the printed business model canvas, live
+   PICTURE nine ruled blocks, then the break-even chart
+   COLOUR a bright sticky-note colour per block, as the person asked, with emoji
+   TYPE Sofia Sans Condensed + Instrument Sans; LAYOUT finding, chart beside sliders, then plan, OKRs, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f7f1ee);--mute:light-dark(#57514e,#b9aca6);--line:light-dark(#d9d4d1,#3d322d);--soft:light-dark(#f6f3f1,#1e1714);--hot:#ff4a1c;--tint:light-dark(#ffe1d8,#4a1d10);--kp:light-dark(#e2d6ff,#33245c);--ka:light-dark(#cfe4ff,#14345e);--kr:light-dark(#c4f1ee,#0f423f);--vp:light-dark(#ffd0bf,#63260f);--cr:light-dark(#ffd3e8,#591f3e);--ch:light-dark(#ffeaa0,#4d3b00);--cs:light-dark(#d3f3c0,#234714);--co:light-dark(#ffd0d0,#5a1a1f);--re:light-dark(#bff0d2,#0f4a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,.num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 6px;text-wrap:balance}h2{font-size:32px;margin:0 0 6px}h3{font-size:18px;margin:0 0 8px}p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute);font-size:14px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px 36px;margin-top:18px}
+.fig{position:relative;height:430px}.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{font:14px "Instrument Sans",sans-serif;fill:var(--ink)}
+#read{min-height:44px;font-size:15px;margin:6px 0 0}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}
+.num{font-size:clamp(30px,4vw,42px);display:block;white-space:nowrap}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-bottom:12px}
+.f input[type=number],.f select{height:44px;width:104px;padding:0 8px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);text-align:right;font-size:16px}
+.f input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--hot)}
+.f small{color:var(--mute);font-size:13px;display:block}
+.side{background:var(--soft);padding:18px;border-radius:6px;align-self:start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}.fig{height:330px}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band"><div class="in">
+<h1 id="head" aria-live="polite">Break-even</h1>
+<p id="sub">Change the sliders to see what you need each month.</p>
+<div class="row"><button id="pdf">📄 Save as PDF</button><span class="mute" id="pdfs" role="status" style="align-self:center"></span></div>
+<div class="keys" id="keys"></div>
+</div></header>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:0 max(5vw,16px)}
+#bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;max-width:1400px;min-height:48px}
+#bar b{white-space:nowrap}#bar nav{display:flex;gap:16px;margin-left:auto}#bar a{color:inherit;min-height:44px;display:flex;align-items:center;font-size:15px}
+html{scroll-padding-top:64px}
+#bmc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);margin-top:16px}
+.b{background:var(--bg);padding:14px;display:flex;flex-direction:column;grid-column:span 2}
+.b h3{margin:0 0 8px}.b.tall{grid-row:span 2}.b.wide{grid-column:span 5}.b textarea{background:color-mix(in srgb,var(--bg) 60%,transparent)!important}.b .st button{background:var(--bg)}.b .st button:hover{background:var(--ink)}.b .mute,.b small{color:var(--ink)!important}.v{border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}
+header.band{background:var(--ch)}.keys{border:0!important;padding:0!important}.keys div{padding:14px;border-radius:8px}.keys div:nth-child(1){background:var(--ka)}.keys div:nth-child(2){background:var(--re)}.keys div:nth-child(3){background:var(--kp)}.keys div:nth-child(4){background:var(--cr)}
+#bar,.plan{background:#34208a!important;color:#fff!important}.okrs>div{padding:16px;border-radius:8px}.okrs>div:nth-child(1){background:var(--ka)}.okrs>div:nth-child(2){background:var(--kp)}.okrs>div:nth-child(3){background:var(--re)}.okrs .mute{color:inherit}.okrs .bar{background:color-mix(in srgb,var(--ink) 20%,transparent)}.kr{border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}#breakeven .side{background:var(--ch)}
+.b textarea{font:inherit;font-size:16px;line-height:1.4;color:inherit;width:100%;flex:none;min-height:96px;border:1px dashed var(--mute);border-radius:4px;background:transparent;padding:8px;resize:vertical;field-sizing:content}
+.vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:0 24px;margin-top:10px}
+.v{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 0;border-top:1px solid var(--line)}
+.v label{flex:1 1 112px;font-size:15px;line-height:1.3}.v small{display:block;font-size:13px;color:var(--mute)}
+.st{display:grid;grid-template-columns:44px minmax(60px,1fr) 44px;flex:1 0 156px;max-width:200px}
+.st button{padding:0;font-size:20px;border-color:var(--mute);border-radius:4px 0 0 4px}.st button:last-child{border-radius:0 4px 4px 0}
+.st input{height:44px;width:100%;border:solid var(--mute);border-width:1px 0;border-radius:0;background:var(--bg);text-align:center;font-size:16px;appearance:textfield}
+.st input::-webkit-inner-spin-button{appearance:none;display:none}
+.o{font-weight:700;margin:10px 0 0}.o:empty{display:none}
+.sum{grid-column:1/-1;background:var(--ink);color:var(--bg);padding:14px;font-size:20px;font-weight:700}
+.sl{margin-bottom:14px}.sl label{display:flex;justify-content:space-between;gap:12px}.sl input{width:100%;height:32px;accent-color:var(--hot);margin:0}
+@media(min-width:1061px){.st{display:block;flex:0 0 80px}.st button{display:none}.st input{border:1px solid var(--mute);border-radius:4px}.v label{flex:1 1 90px}.v{flex-wrap:nowrap}}
+@media(max-width:1060px){#bmc{grid-template-columns:repeat(2,minmax(0,1fr))}.b,.b.tall{grid-column:span 1;grid-row:auto}.b.wide,.b.vp{grid-column:1/-1}.b.vp{order:-1}}
+@media(max-width:600px){#bmc{grid-template-columns:minmax(0,1fr)}.b,.b.tall,.b.wide,.b.vp{grid-column:1/-1}#bar nav{margin-left:0}.st{flex:0 0 156px}}
+</style>
+<div id="bar"><div class="in"><b id="bp"></b><b id="bb"></b><nav><a href="#canvas">Canvas</a><a href="#breakeven">Chart</a><a href="#plan">Plan</a><a href="#okr">OKRs</a></nav></div></div>
+<section class="band" id="canvas" style="padding-inline:max(2.5vw,12px)"><div class="in" style="max-width:1400px"><h2>🗺️ Business model canvas</h2>
+<p>Edit any note or number and everything updates. Numbers marked <b>guess</b> need your real figures.</p>
+<div class="row" id="pre"></div><div id="bmc"></div></div></section>
+<section class="band" id="breakeven"><div class="in"><h2>📈 Break-even</h2><div class="top"><div>
+<div class="fig"><svg id="chart" role="img" aria-label="Break-even chart: pounds a month against sessions a month"></svg></div>
+<p id="read" class="mute"></p></div><div class="side"><div id="main"></div></div></div></div></section>
+
+<style>
+.plan{background:var(--ink);color:var(--bg)}.plan .mute{color:inherit;opacity:.8}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:16px}
+.two dl{margin:0}.two dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:9px 0}.two dd{margin:0;font-weight:700;white-space:nowrap}
+.warn{border:2px solid var(--hot);padding:12px 14px;border-radius:4px;margin:16px 0 0;max-width:none}.warn:empty{display:none}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band plan" id="plan"><div class="in"><h2 id="planh">To reach your goal</h2><p class="mute" id="plans"></p>
+<div class="two"><div><h3>📣 On LinkedIn, YouTube and Skool</h3><dl id="yt"></dl></div><div><h3>🧑‍🏫 With trainers</h3><dl id="tr"></dl></div></div>
+<p class="warn" id="warn"></p></div></section>
+
+<style>
+.okrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:18px 0}
+.kr{padding:10px 0;border-top:1px solid var(--line)}.kr .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.kr input{width:92px;height:44px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);text-align:right;padding:0 8px;font-size:16px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--hot)}
+.score{font-weight:700;white-space:nowrap}
+@media(max-width:860px){.okrs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="okr"><div class="in"><h2>🏁 Your OKRs</h2><p>Targets follow the goal above. Type where you are now and each bar fills. Aim for about 70% overall.</p>
+<div class="okrs" id="okrs"></div><div class="row"><button id="copy">Copy OKRs</button></div></div></section>
+
+<style>
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 20px}
+#recs{margin:0;padding:0;list-style:none}#recs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 32px;border-top:1px solid var(--line);padding:16px 0}#recs h3{margin:0}#recs p{margin:0}
+@media(max-width:680px){#recs li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--tint)"><div class="in"><h2>💡 What I'd do, in this order</h2>
+<div class="aud" id="aud"></div><ol id="recs"></ol></div></section>
+
+<style>
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px;margin-top:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-top:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:600;padding-top:10px}
+@media(max-width:980px){.ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ins{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px;white-space:normal}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="in"><h2>🧮 The workings</h2>
+<details><summary>How one session splits</summary><div class="scroll"><table id="split"></table></div></details>
+<details><summary>Break-even table</summary><div class="scroll"><table id="tab"></table></div></details>
+<p class="mute" style="margin-top:18px">Profit is before tax and doesn't count your own time.</p>
+</div></section>
+<script>{
+const $=i=>document.getElementById(i),KEY='dp-calc-1';
+// id,label,hint,default,min,max,step,group
+const F=[
+['x','Sessions a month','',2,0,20,1,'main'],['p','Paying people per session','',11,1,40,1,'main'],['price','Ticket price (£)','',30,5,150,1,'main'],['share','Trainer keeps (%)','Of what’s left after room and TA',40,40,80,10,'main'],
+['room','Room (£)','',60,0,400,5,'Each session'],['tickfee','Ticket fees (%)','guess',7,0,20,.5,'Each session'],['hrs','Hours, with setup','',4,1,10,.5,'Each session'],['rate','Hourly minimum (£)','TA pay, and the lead’s no-loss floor',15,13,40,.5,'Each session'],['ta','Teaching assistants','',1,0,3,1,'Each session'],['pp','Partner’s share of your cut (%)','Set to 40 if your partner works the event',0,0,60,5,'Each session'],
+['vids','Videos a month','guess',8,0,100,1,'YouTube and Skool'],['views','Views per video','guess',200,10,100000,10,'YouTube and Skool'],['join','Viewers who join Skool (%)','guess',1,.05,10,.05,'YouTube and Skool'],['mem','Skool members now','',55,0,20000,1,'YouTube and Skool'],['churn','Members who leave each month (%)','guess',8,0,50,1,'YouTube and Skool'],['buy','Members who buy a ticket each month (%)','guess',5,.5,50,.5,'YouTube and Skool'],['paid','Paying Skool members now','',5,0,20000,1,'YouTube and Skool'],['subs','YouTube subscribers now','',750,0,1e6,10,'YouTube and Skool'],['subr','Viewers who subscribe (%)','guess',1,0,20,.1,'YouTube and Skool'],['li','LinkedIn network','',30000,0,1e6,100,'LinkedIn'],['posts','LinkedIn posts a month','guess',8,0,60,1,'LinkedIn'],['reach','Network who see each post (%)','guess',5,0,50,.5,'LinkedIn'],['libuy','Post views that buy a ticket (%)','guess',.1,0,5,.05,'LinkedIn'],['lijoin','Post views that join Skool (%)','guess',.2,0,5,.05,'LinkedIn'],['other','Tickets from Eventbrite and elsewhere','guess',10,0,200,1,'LinkedIn'],['dollar','Membership (£ a month)','What each paying member pays. $1 is about £0.75',.75,0,50,.05,'YouTube and Skool'],['skfee','Skool’s cut (%)','On $1: 40 on Hobby, 33 on Pro',40,0,60,.1,'YouTube and Skool'],
+['skool','Skool plan (£ a month)','About £7 on Hobby, £75 on Pro',7,0,200,1,'Monthly costs and goal'],['soft','Software (£ a month)','guess',60,0,1000,5,'Monthly costs and goal'],['vcost','Cost per video (£)','guess',15,0,1000,5,'Monthly costs and goal'],['w','Company workshops a month','',0,0,20,1,'Monthly costs and goal'],['wp','Workshop price (£)','',800,100,5000,50,'Monthly costs and goal'],['ws','Trainer’s workshop share (%)','',60,0,90,5,'Monthly costs and goal'],['goal','Profit goal (£ a month)','',300,0,10000,50,'Monthly costs and goal'],['mon','Months to get there','',6,1,24,1,'Monthly costs and goal'],['pt','Sessions per trainer a month','',2,1,8,1,'Monthly costs and goal']];
+const D=Object.fromEntries(F.map(f=>[f[0],f[3]]));
+let v={...D},now={};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.v&&s.r!==3){for(const[k,o]of s.r===2?[['skool',75],['skfee',10]]:[['mem',100],['views',500],['other',22],['skool',75],['skfee',10]])if(s.v[k]===o)delete s.v[k]}for(const f of F)if(Number.isFinite(s.v?.[f[0]]))v[f[0]]=s.v[f[0]];for(const k in s.now||{})if(Number.isFinite(s.now[k]))now[k]=s.now[k]}catch(e){}
+now.members??=v.mem;now.subs??=v.subs;now.paid??=v.paid;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({r:3,v,now}))}catch(e){}};
+const n=x=>Math.round(x).toLocaleString('en-GB'),gbp=x=>(Math.round(x)<0?'−£':'£')+n(Math.abs(x)),pl=(k,w)=>n(k)+' '+w+(Math.round(k)===1?'':'s');
+function sess(p){const gross=p*v.price,fee=gross*v.tickfee/100,ta=v.ta*v.rate*v.hrs,pool=gross-fee-v.room-ta,tr=Math.max(v.rate*v.hrs,pool*v.share/100),y=pool-tr,part=Math.max(0,y)*v.pp/100;return{gross,fee,ta,pool,tr,part,you:y-part}}
+function calc(){
+ const s=sess(v.p),sk=m=>(v.mem?m*Math.min(1,v.paid/v.mem):0)*v.dollar*(1-v.skfee/100),wIn=v.w*v.wp,wOut=wIn*v.ws/100;
+ const fixed=v.vids*v.vcost+v.skool+v.soft,inc=sk(v.mem)+wIn,base=fixed+wOut-inc;
+ const be=base<=0?0:s.you>0?Math.ceil(base/s.you-1e-9):Infinity;
+ let min=null;for(let p=1;p<=60;p++)if(sess(p).you>=0){min=p;break}
+ let g=null;const lv=q=>v.li*v.reach/100*q;
+ for(let q=v.posts;q<=Math.max(20,v.posts)&&!g;q++)for(let k=1;k<=60;k++){const M=Math.max(v.mem,Math.ceil((k*v.p-v.other-lv(q)*v.libuy/100)/(v.buy/100))),nw=Math.max(0,(M-v.mem)/v.mon+v.churn/100*(M+v.mem)/2),vw=Math.max(0,nw-lv(q)*v.lijoin/100)/(v.join/100),vd=Math.max(4,Math.ceil(vw/v.views)),pr=s.you*k+sk(M)+wIn-wOut-vd*v.vcost-v.skool-v.soft;
+  if(vd<=30&&pr>=v.goal){g={k,q,M,nw,vw,vd,pr,subs:Math.round(v.subs+vd*v.views*v.subr/100*v.mon)};break}}
+ const liT=lv(v.posts)*v.libuy/100,liJ=lv(v.posts)*v.lijoin/100;
+ return{liT,liJ,s,fixed,inc,wOut,base,be,min,g,profit:x=>s.you*x-base,In:x=>inc+s.gross*x,Out:x=>fixed+wOut+(s.gross-s.you)*x}}
+let C,hov=null;
+const NOTE={kp:'🧑‍🏫 Local trainers in Cambridge, Oxford, Reading and London\n🎪 Event partner\n🏛️ Venues',ka:'🛠️ Run hands-on sessions\n🎓 Train the trainers\n🎬 Post and make videos',kr:'✈️ Delivery Pilot brand\n📘 Course kit\n💻 Sunday online cohort',vp:'🤖 Learners: automate one task from your job today\n🌱 Members: learn for $1, then get paid to teach\n🏢 Companies: a half day on your own team’s tasks',cr:'🪜 Learn, share, help, teach, earn\n🏅 Skool levels 1 to 4 lead to the assistant course',ch:'💼 LinkedIn first\n▶️ YouTube as proof\n🎟️ Skool and Eventbrite',cs:'🧑‍💻 Office workers near our four cities\n🙋 Members who want to teach\n🏬 Small companies',co:'✅ Trainers are paid first',re:'🎟️ Tickets now, 🏢 company workshops next'};
+const B=[['kp','Key partners','tall',['pt','share','ws','pp']],['ka','Key activities','',['x','posts','vids','hrs']],['vp','Value propositions','tall vp',['goal','mon']],['cr','Customer relationships','',['mem','paid','churn']],['cs','Customer segments','tall',['p','buy','libuy','lijoin','other']],['kr','Key resources','',['li','subs']],['ch','Channels','',['views','join','subr','reach']],['co','Cost structure','wide',['room','tickfee','rate','ta','skool','soft','vcost']],['re','Revenue streams','wide',['price','dollar','skfee','w','wp']]];
+const EM={kp:'🤝',ka:'⚡',kr:'🧰',vp:'💎',cr:'❤️',ch:'📣',cs:'👥',co:'💸',re:'💰'};
+let notes={...NOTE};try{const q=JSON.parse(localStorage.getItem(KEY+'-notes')||'{}');for(const k in NOTE)if(typeof q[k]==='string')notes[k]=q[k]}catch(e){}
+const FM=Object.fromEntries(F.map(f=>[f[0],f]));
+const field=k=>{const f=FM[k];return`<div class="v"><label for="n-${k}">${f[1]}${f[2]?`<small>${f[2]==='guess'?'<b>guess</b>':f[2]}</small>`:''}</label><span class="st"><button data-f="${k}" data-d="-1" aria-label="Less: ${f[1]}">−</button><input type="number" inputmode="decimal" id="n-${k}" min="${f[4]}" max="${f[5]}" step="any"><button data-f="${k}" data-d="1" aria-label="More: ${f[1]}">+</button></span></div>`};
+$('bmc').innerHTML=B.map(b=>`<div class="b ${b[2]}" style="background:var(--${b[0]})"><h3>${EM[b[0]]} ${b[1]}</h3><textarea id="t-${b[0]}" aria-label="${b[1]} notes" rows="4"></textarea><div class="vals">${b[3].map(field).join('')}</div><p class="o" id="o-${b[0]}"></p></div>`).join('')+'<div class="sum" id="sum"></div>';
+for(const b of B){const t=$('t-'+b[0]),fit=()=>{if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};t.value=notes[b[0]];fit();t.addEventListener('input',()=>{notes[b[0]]=t.value;fit();try{localStorage.setItem(KEY+'-notes',JSON.stringify(notes))}catch(e){}})}
+$('bmc').addEventListener('click',e=>{const q=e.target.closest('button[data-f]');if(!q)return;const f=FM[q.dataset.f];v[f[0]]=Math.min(f[5],Math.max(f[4],+(v[f[0]]+q.dataset.d*f[6]).toFixed(2)));fill();update()});
+$('main').innerHTML=F.filter(f=>f[7]==='main').map(f=>`<div class="sl"><label for="r-${f[0]}">${f[1]}<b id="q-${f[0]}"></b></label><input type="range" id="r-${f[0]}" min="${f[4]}" max="${f[5]}" step="${f[6]}"></div>`).join('');
+const fill=()=>{for(const f of F){$('n-'+f[0]).value=v[f[0]];const r=$('r-'+f[0]);if(r)r.value=v[f[0]]}};
+for(const f of F){const k=f[0],a=$('n-'+k),r=$('r-'+k);
+ a.addEventListener('input',()=>{const q=parseFloat(a.value);if(Number.isFinite(q)){v[k]=Math.min(f[5],Math.max(f[4],q));if(r)r.value=v[k];update()}});
+ a.addEventListener('change',()=>{a.value=v[k]});
+ if(r)r.addEventListener('input',()=>{v[k]=+r.value;a.value=v[k];update()})}
+const P={'📍 Where I am now':{},'🌆 Four cities':{x:8,other:40,posts:12,vids:12,goal:500},'🏢 Add a company workshop':{w:1},'🐢 Cautious':{p:7,views:100,buy:2,ta:0}};
+$('pre').innerHTML=Object.keys(P).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('pre').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;v={...D,...P[k]};fill();update();$('canvas').scrollIntoView()});
+const KR=[
+['🌱 Grow an audience that wants to learn',()=>[['members','Skool members',C.g?C.g.M:v.mem],['paid','Paying Skool members',Math.max(10,Math.round((C.g?C.g.M:v.mem)*Math.min(1,v.mem?v.paid/v.mem:0)))],['vids','Videos published this month',C.g?C.g.vd:v.vids],['subs','YouTube subscribers',C.g?C.g.subs:v.subs],['posts','LinkedIn posts this month',C.g?C.g.q:v.posts]]],
+['🎓 Get trainers paid and learners skilled',()=>[['trainers','Active paid trainers',C.g?Math.max(1,Math.ceil(C.g.k/v.pt)):1],['learners','Paying learners this month',Math.max(v.p,(C.g?C.g.k:v.x)*v.p)],['rating','Average session rating out of 5',4.5]]],
+['🚀 Build a business that pays its way',()=>[['sess','Sessions this month',C.g?C.g.k:v.x],['prof','Monthly profit (£)',v.goal],['ws','Company workshops sold',Math.max(1,v.w)]]]];
+function bars(){KR.forEach((o,i)=>{let t=0;const ks=o[1]();ks.forEach(([id,,tg])=>{const r=Math.min(1,Math.max(0,tg>0?(now[id]||0)/tg:1));t+=r;$('b-'+id).style.width=r*100+'%';$('t-'+id).textContent=(id==='rating'?tg:n(tg))});$('s-'+i).textContent=Math.round(t/ks.length*100)+'% done'})}
+C=calc();
+$('okrs').innerHTML=KR.map((o,i)=>`<div><h3>${o[0]}</h3><p class="score" id="s-${i}"></p>${o[1]().map(([id,l])=>`<div class="kr"><div class="t"><label for="k-${id}">${l}<br><span class="mute">Target <b id="t-${id}"></b></span></label><input id="k-${id}" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div><div class="bar"><i id="b-${id}"></i></div></div>`).join('')}</div>`).join('');
+for(const o of KR)for(const[id]of o[1]()){const e=$('k-'+id);if(now[id]!=null)e.value=now[id];e.addEventListener('input',()=>{const q=parseFloat(e.value);if(Number.isFinite(q))now[id]=q;else delete now[id];bars();save()})}
+$('copy').addEventListener('click',async()=>{const t=KR.map((o,i)=>`Objective ${i+1}: ${o[0]}\n`+o[1]().map(([id,l,tg])=>`- ${l}: ${id==='rating'?tg:n(tg)} (now ${now[id]||0})`).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked here'}setTimeout(()=>$('copy').textContent='Copy OKRs',1800)});
+const nice=m=>{const e=10**Math.floor(Math.log10(m)),q=m/e;return(q<=1?1:q<=2?2:q<=5?5:10)*e};
+let geo=null;
+function draw(){const el=$('chart'),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ const sm=W<520,L=sm?52:64,R=16,T=38,B=52,be=C.be;
+ const xm=Math.min(40,Math.max(6,v.x+2,Number.isFinite(be)?Math.ceil(be*1.8):0)),top=Math.max(C.In(xm),C.Out(xm),100),st=nice(top/5),ym=Math.ceil(top/st)*st;
+ const X=q=>L+q/xm*(W-L-R),Y=q=>H-B-q/ym*(H-T-B);geo={L,R,W,xm};
+ const b=C.base<=0?0:C.s.you>0?C.base/C.s.you:Infinity,c=Math.min(b,xm),poly=(a,z,f)=>z>a?`<polygon points="${X(a)},${Y(C.In(a))} ${X(z)},${Y(C.In(z))} ${X(z)},${Y(C.Out(z))} ${X(a)},${Y(C.Out(a))}" fill="${f}"/>`:'';
+ let h='';for(let y=0;y<=ym+1;y+=st)h+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(y)+5}" text-anchor="end">£${n(y)}</text>`;
+ const xs=Math.max(1,Math.ceil(xm/(sm?6:12)));for(let x=0;x<=xm;x+=xs)h+=`<text x="${X(x)}" y="${H-B+22}" text-anchor="middle">${x}</text>`;
+ h+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">Sessions a month (X)</text><text x="0" y="16">£ a month (Y)</text>`;
+ h+=poly(0,c,'var(--line)')+poly(c,xm,'var(--tint)');
+ h+=`<line x1="${X(0)}" y1="${Y(C.Out(0))}" x2="${X(xm)}" y2="${Y(C.Out(xm))}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 5"/><line x1="${X(0)}" y1="${Y(C.In(0))}" x2="${X(xm)}" y2="${Y(C.In(xm))}" stroke="var(--hot)" stroke-width="4"/>`;
+ const lx=W-R,k=sm?0:20;h+=`<line x1="${lx-(sm?196:230)}" x2="${lx-(sm?176:206)}" y1="11" y2="11" stroke="var(--hot)" stroke-width="4"/><text x="${lx-(sm?170:200)}" y="16">Money in</text><line x1="${lx-(sm?92:100)}" x2="${lx-(sm?68:74)}" y1="11" y2="11" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 5"/><text x="${lx}" y="16" text-anchor="end">Costs</text>`;
+ const q=hov??v.x;if(q<=xm)h+=`<line x1="${X(q)}" x2="${X(q)}" y1="${T-8}" y2="${H-B}" stroke="var(--mute)"/><circle cx="${X(q)}" cy="${Y(C.In(q))}" r="5" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(q)}" cy="${Y(C.Out(q))}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+ if(b>0&&b<=xm){const x=X(b),y=Y(C.In(b)),left=x>W*.62;h+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="var(--hot)" stroke-width="4"/><text x="${left?x-18:x+18}" y="${Math.min(H-B-12,y+30)}" text-anchor="${left?'end':'start'}" style="font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:5px">Break-even: ${b.toFixed(1)}</text>`}
+ el.innerHTML=h;const pr=C.profit(q);$('read').textContent=`${hov==null?'Your plan':'At'}: ${pl(q,'session')} a month. ${gbp(C.In(q))} in, ${gbp(C.Out(q))} costs, ${pr<0?'loss':'profit'} ${gbp(Math.abs(pr))}.`}
+const at=e=>{if(!geo)return;const r=$('chart').getBoundingClientRect();hov=Math.max(0,Math.min(geo.xm,Math.round((e.clientX-r.left-geo.L)/(geo.W-geo.L-geo.R)*geo.xm)));draw()};
+$('chart').addEventListener('pointermove',at);$('chart').addEventListener('pointerdown',at);$('chart').addEventListener('pointerleave',()=>{hov=null;draw()});
+function recList(){const s=C.s,g=C.g,wk=v.wp*(1-v.ws/100),old=v.price;v.price=old+5;const up=sess(v.p).you-s.you;v.price=old;const R=[];
+ R.push(['💼 Lead with LinkedIn',`It's ${v.subs?n(v.li/v.subs):'many'} times the size of your YouTube channel. Post about ${pl(Math.max(1,(g?g.q:v.posts)/4.33),'time')} a week: rotate a member's finished work, a short lesson and an event invite. Moving just 1% of your network into Skool would add ${n(v.li/100)} members.`]);
+ R.push([`💬 Talk to all ${n(v.mem)} Skool members`,`Message each one personally. Ask their city, their job and whether they'd like to teach. Your first 2 trainers are more likely to be here than on YouTube.`]);
+ R.push(['🔎 Treat the $1 as a filter, not income',`${n(v.paid)} paying members leave you about £${(v.paid*v.dollar*(1-v.skfee/100)).toFixed(2)} a month after Skool's fees. Keep it to spot committed people, and ask those ${n(v.paid)} first to become assistants.`]);
+ R.push(s.you<=0?['🚨 Fix the price first',`Each session loses ${gbp(-s.you)}. Raise the price or cut the assistant before booking another.`]:[C.base<=0?'🎟️ Sell one more session':`🎟️ Sell ${pl(Math.max(1,C.be),'session')} before adding a city`,`${C.base<=0?'Your monthly costs are already covered.':'That covers your monthly costs.'} Go ahead only if ${C.min??'enough'} people have paid 72 hours before. If not, run it online.`]);
+ R.push([v.w?'🏢 Repeat the company workshop':'🏢 Sell one company workshop',`Your share of one is ${gbp(wk)}${s.you>0?`, the same as ${(wk/s.you).toFixed(1)} public sessions`:''}. Ask every guest: "Would your team find this useful?"`]);
+ if(v.price<30||up>0)R.push([`🏷️ Test a £${n(v.price+5)} ticket`,`If you still fill ${n(v.p)} seats, you keep ${gbp(up)} more per session and the trainer's share can rise too.`]);
+ R.push(['▶️ Use YouTube as proof',`With ${n(v.subs)} subscribers, don't count on it for income yet. Make one useful video a week, cut it into Shorts, and post those on LinkedIn too.`]);
+ R.push([`🧑‍🏫 Recruit ${g?pl(Math.ceil(g.k/v.pt),'trainer'):'1 trainer'}, no more`,`Add the next one only when the current trainers' sessions are selling out, so everyone gets paid.`]);
+ return R}
+function recs(){$('aud').innerHTML=[[v.li,'💼 LinkedIn network'],[v.subs,'▶️ YouTube subscribers'],[v.mem,`🎓 Skool members, ${n(v.paid)} paying`]].map(a=>`<div><span class="num">${n(a[0])}</span>${a[1]}</div>`).join('');$('recs').innerHTML=recList().map(a=>`<li><h3>${a[0]}</h3><p>${a[1]}</p></li>`).join('')}
+let dls=null;try{dls=window.claude?.use?window.claude.use('downloads'):null}catch(e){}
+function makePdf(){const d=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),L=18,W=174,cl=t=>String(t).replace(/[\p{Extended_Pictographic}\u200d\ufe0f]+ ?/gu,'').replace(/−/g,'-').replace(/[’‘]/g,"'");let y=20;
+ const room=h=>{if(y+h>280){d.addPage('a4','portrait');y=20}},txt=(t,z=10.5,b=0,w=W,x=L)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);const a=d.splitTextToSize(cl(t),w),lh=z*.46;for(const q of a){room(lh);d.text(q,x,y);y+=lh}},hd=t=>{room(52);y+=6;txt(t,15,1);y+=2},row=(a,b)=>{room(8);d.setDrawColor(217);d.line(L,y-4.5,L+W,y-4.5);d.setFont('helvetica','normal');d.setFontSize(10.5);d.text(cl(a),L,y);d.setFont('helvetica','bold');d.text(cl(b),L+W,y,{align:'right'});y+=7};
+ d.setTextColor(17);d.setFont('helvetica','bold');d.setFontSize(16);d.text('Delivery Pilot business model canvas',12,18);
+ {const u=54.6,P={kp:[0,0,1,124],ka:[1,0,1,62],kr:[1,62,1,62],vp:[2,0,1,124],cr:[3,0,1,62],ch:[3,62,1,62],cs:[4,0,1,124],co:[0,124,2.5,52],re:[2.5,124,2.5,52]};d.setDrawColor(17);d.setLineWidth(.5);
+ for(const q of B){const[c,yy,cw,hh]=P[q[0]],bx=12+c*u,by=24+yy;d.setFillColor({kp:'#e2d6ff',ka:'#cfe4ff',kr:'#c4f1ee',vp:'#ffd0bf',cr:'#ffd3e8',ch:'#ffeaa0',cs:'#d3f3c0',co:'#ffd0d0',re:'#bff0d2'}[q[0]]);d.rect(bx,by,cw*u,hh,'FD');d.setFont('helvetica','bold');d.setFontSize(10);d.text(q[1],bx+3,by+6);let ty=by+11.5;
+  const put=(t,bold)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(8);for(const l of d.splitTextToSize(cl(t),cw*u-6)){if(ty>by+hh-2)return;d.text(l,bx+3,ty);ty+=3.5}};
+  for(const l of notes[q[0]].split('\n'))if(l.trim())put(l);ty+=1.5;for(const k of q[3])put(FM[k][1]+': '+v[k].toLocaleString('en-GB'));const o=$('o-'+q[0]).textContent;if(o)put(o,1)}
+ d.addPage('a4','portrait')}
+ txt('Delivery Pilot business plan',11);y+=3;txt($('head').textContent,22,1);y+=1;txt($('sub').textContent);y+=1;txt('Made '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'. Figures marked as guesses on the page are estimates.',9);y+=4;
+ const top=y+4,h=78,x0=L+16,w=W-18,xm=geo?geo.xm:6,mx=Math.max(C.In(xm),C.Out(xm),100),st=nice(mx/5),ym=Math.ceil(mx/st)*st,X=q=>x0+q/xm*w,Y=q=>top+h-q/ym*h;
+ d.setFontSize(9);d.setFont('helvetica','normal');d.text('£ a month (Y)',L,top-4);for(let q=0;q<=ym+1;q+=st){d.setDrawColor(217);d.setLineWidth(.2);d.line(x0,Y(q),x0+w,Y(q));d.text('£'+n(q),x0-2,Y(q)+1,{align:'right'})}
+ const sp=Math.max(1,Math.ceil(xm/12));for(let q=0;q<=xm;q+=sp)d.text(String(q),X(q),top+h+5,{align:'center'});d.text('Sessions a month (X)',x0+w/2,top+h+10,{align:'center'});
+ d.setLineWidth(.8);d.setDrawColor(17);d.setLineDashPattern([2.5,1.5],0);d.line(X(0),Y(C.Out(0)),X(xm),Y(C.Out(xm)));d.line(x0+w-18,top-5,x0+w-12,top-5);d.text('Costs',x0+w,top-4,{align:'right'});d.setLineDashPattern([],0);d.setDrawColor(255,74,28);d.setLineWidth(1);d.line(X(0),Y(C.In(0)),X(xm),Y(C.In(xm)));d.line(x0+w-46,top-5,x0+w-40,top-5);d.text('Money in',x0+w-38,top-4);
+ const b=C.s.you>0?C.base/C.s.you:-1;if(b>0&&b<=xm){d.setFillColor(255);d.circle(X(b),Y(C.In(b)),1.8,'FD');d.setFont('helvetica','bold');const e=b>xm*.65;d.text('Break-even: '+b.toFixed(1),X(b)+(e?-4:4),Math.min(top+h-2,Y(C.In(b))+6),{align:e?'right':'left'})}
+ d.setLineWidth(.2);y=top+h+20;row(`Profit at ${pl(v.x,'session')} a month`,gbp(C.profit(v.x)));row('Trainer earns per session',gbp(C.s.tr));row('You keep per session',gbp(C.s.you));
+ hd($('planh').textContent);const g=C.g;if(g){y+=3;[['Skool members',n(g.M)],['New members each month',n(Math.ceil(g.nw))],['LinkedIn posts each month',n(g.q)],['YouTube videos each month',n(g.vd)],['Sessions each month',n(g.k)],['Trainers',n(Math.ceil(g.k/v.pt))],['Total trainer pay each month',gbp(g.k*C.s.tr)],['Expected profit a month',gbp(g.pr)]].forEach(q=>row(...q))}else txt($('warn').textContent);
+ hd('OKRs');KR.forEach(o=>{room(30);txt(o[0],11.5,1);y+=3;o[1]().forEach(([id,l,tg])=>row(l,`${n(now[id]||0)} now, target ${id==='rating'?tg:n(tg)}`));y+=3});
+ hd('Recommendations');recList().forEach((q,i)=>{room(22);txt(`${i+1}. ${q[0]}`,11,1);txt(q[1]);y+=3});
+ hd('Numbers used');y+=3;F.forEach(f=>row(f[1]+(f[2]==='guess'||f[0]==='skool'?' (guess)':''),v[f[0]].toLocaleString('en-GB')));
+ txt("Profit is before tax and doesn't count your own time.",9);
+ const t=d.getNumberOfPages();for(let i=1;i<=t;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.text(`${i} of ${t}`,i===1?285:L+W,i===1?206:290,{align:'right'})}
+ return d}
+$('pdf').addEventListener('click',async()=>{const B=$('pdf'),m=$('pdfs');B.disabled=true;m.textContent='Making your PDF…';try{if(!window.jspdf)throw 0;const blob=makePdf().output('blob'),a=dls?await dls:null;if(!a){m.textContent='Saving isn’t available in this view. Open the page in Claude and try again.';return}await a.save({filename:'Delivery-Pilot-plan.pdf',data:blob});m.textContent='PDF ready.'}catch(e){m.textContent='The PDF wasn’t saved. Please try again.'}finally{B.disabled=false}});
+const dl=a=>a.map(([k,z])=>`<div><dt>${k}</dt><dd>${z}</dd></div>`).join('');
+function update(){C=calc();const s=C.s,g=C.g,pr=C.profit(v.x);
+ $('head').textContent=C.be===Infinity?'This plan never breaks even':C.be===0?'You break even before running a session':`You break even at ${pl(C.be,'session')} a month`;
+ const demand=v.other+C.liT+v.mem*v.buy/100,seats=v.x*v.p;
+ $('sub').textContent=s.you<=0?`You lose ${gbp(-s.you)} on every session. Raise the price, fill more seats or cut costs.`:`You keep ${gbp(s.you)} from each session. ${seats>demand?`Your plan needs ${n(seats)} ticket sales, but you can expect about ${n(demand)}.`:`Your plan needs ${n(seats)} ticket sales, and you can expect about ${n(demand)}.`}`;
+ $('keys').innerHTML=[[C.be===Infinity?'Never':n(C.be),'⚖️ sessions to break even'],[gbp(pr),`${pr<0?'🔻 monthly loss':'💰 monthly profit'} at ${pl(v.x,'session')}`],[gbp(s.tr),'🧑‍🏫 trainer earns per session'],[C.min??'60+','👥 paying people before a session covers itself']].map(k=>`<div><span class="num">${k[0]}</span>${k[1]}</div>`).join('');
+ $('planh').textContent=`🎯 To make ${gbp(v.goal)} a month within ${pl(v.mon,'month')}`;
+ if(g){$('plans').textContent=`This would make about ${gbp(g.pr)} a month.`;
+  $('yt').innerHTML=dl([['Skool members',n(g.M)],['New members each month',n(Math.ceil(g.nw))],['LinkedIn posts each month',n(g.q)],['YouTube videos each month',n(g.vd)]]);
+  $('tr').innerHTML=dl([['Sessions each month',n(g.k)],['Trainers',n(Math.ceil(g.k/v.pt))],['Teaching assistants',n(Math.ceil(g.k/v.pt)*v.ta)],['Total trainer pay each month',gbp(g.k*s.tr)]]);
+  $('warn').textContent=''}
+ else{$('plans').textContent='';$('yt').innerHTML=$('tr').innerHTML='';$('warn').textContent='These numbers can’t reach your goal, even with 20 LinkedIn posts and 30 videos a month. Raise the price, fill more seats, or add a company workshop.'}
+ $('split').innerHTML='<tr><th>Item</th><th>Amount</th></tr>'+[['Ticket sales',s.gross],['Ticket fees',-s.fee],['Room',-v.room],['Teaching assistants',-s.ta],['Left to share',s.pool],['Lead trainer',-s.tr],['Partner',-s.part],['You keep',s.you]].map(r=>`<tr><td>${r[0]}</td><td>${gbp(r[1])}</td></tr>`).join('');
+ const m=Math.max(6,v.x+2,Number.isFinite(C.be)?Math.min(40,C.be+3):0);let t='<tr><th>Sessions</th><th>Money in</th><th>Costs</th><th>Profit</th></tr>';for(let x=0;x<=m;x++)t+=`<tr><td>${x}</td><td>${gbp(C.In(x))}</td><td>${gbp(C.Out(x))}</td><td>${gbp(C.profit(x))}</td></tr>`;$('tab').innerHTML=t;
+ for(const k of['x','p','price','share'])$('q-'+k).textContent=v[k];const set=(k,t)=>$('o-'+k).textContent=t;set('kp',`Trainers earn ${gbp(v.x*s.tr)} a month`);set('cs',`Needs ${n(seats)} tickets, expects ${n(demand)}`);set('co',`Costs: ${gbp(Math.round(C.In(v.x))-Math.round(pr))} a month`);set('re',`Money in: ${gbp(C.In(v.x))} a month`);
+ $('sum').style.cssText=pr<0?'background:#b3122b;color:#fff':'background:#0c6b3c;color:#fff';$('sum').textContent=`${pr<0?'🔻':'🎉'} ${gbp(C.In(v.x))} in − ${gbp(Math.round(C.In(v.x))-Math.round(pr))} costs = ${gbp(pr)} ${pr<0?'loss':'profit'} a month`;$('bp').textContent=(pr<0?'🔻 Loss ':'💰 Profit ')+gbp(Math.abs(pr));$('bb').textContent='⚖️ Break-even '+(C.be===Infinity?'never':n(C.be));
+ recs();bars();draw();save()}
+fill();update();const ro=new ResizeObserver(draw);ro.observe($('chart'));
+}</script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></body></html>
