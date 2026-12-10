@@ -72,10 +72,10 @@ header.band{background:var(--ch)}.keys{border:0!important;padding:0!important}.k
 @media(max-width:1060px){#bmc{grid-template-columns:repeat(2,minmax(0,1fr))}.b,.b.tall{grid-column:span 1;grid-row:auto}.b.wide,.b.vp{grid-column:1/-1}.b.vp{order:-1}}
 @media(max-width:600px){#bmc{grid-template-columns:minmax(0,1fr)}.b,.b.tall,.b.wide,.b.vp{grid-column:1/-1}#bar nav{margin-left:0}.st{flex:0 0 156px}}
 </style>
-<div id="bar"><div class="in"><b id="bp"></b><b id="bb"></b><nav><a href="#canvas">Canvas</a><a href="#breakeven">Chart</a><a href="#plan">Plan</a><a href="#okr">OKRs</a></nav></div></div>
+<div id="bar"><div class="in"><b id="bp"></b><b id="bb"></b><nav><a href="#canvas">Canvas</a><a href="#breakeven">Chart</a><a href="#plan">Plan</a><a href="#okr">OKRs</a><a href="#links">Links</a></nav></div></div>
 <section class="band" id="canvas" style="padding-inline:max(2.5vw,12px)"><div class="in" style="max-width:1400px"><h2>🗺️ Business model canvas</h2>
 <p>Drag a slider, type a number or edit a note, and everything updates. Numbers marked <b>guess</b> need your real figures.</p>
-<div class="row" id="pre"></div><div id="bmc"></div></div></section>
+<div class="row" id="pre"></div><p class="lk-all"><label><input type="checkbox" id="lk-all"> 🔗 Linked sliders</label> <a href="#links">See what moves what, and why</a></p><div id="bmc"></div></div></section>
 <section class="band" id="breakeven"><div class="in"><h2>📈 Break-even</h2><div class="top"><div>
 <div class="fig"><svg id="chart" role="img" aria-label="Break-even chart: pounds a month against sessions a month"></svg></div>
 <p id="read" class="mute"></p></div><div class="side"><div id="main"></div></div></div></div></section>
@@ -122,6 +122,21 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:600;p
 <details><summary>Break-even table</summary><div class="scroll"><table id="tab"></table></div></details>
 <p class="mute" style="margin-top:18px">Profit is before tax and doesn't count your own time.</p>
 </div></section>
+<style>
+.lk-all{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:10px 0 0}.lk-all label,#lks label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:700}.lk-all input,#lks input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--hot)}
+.lk-all a{color:inherit;display:flex;align-items:center;min-height:44px}
+#lks{list-style:none;margin:16px 0 0;padding:0}#lks li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;border-top:1px solid var(--line);padding:12px 0 16px}#lks p{margin:0 0 6px}
+#lks .fx{font-weight:600}#lks .now{font-variant-numeric:tabular-nums}#lks .off{opacity:.6}
+.kind{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--ch);font-size:14px;font-weight:600}.kind.sum-{background:var(--re)}
+#moved{position:fixed;z-index:20;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 24px));padding:10px 16px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:15px;pointer-events:none}#moved:empty{display:none}#moved a{color:inherit;pointer-events:auto}
+.v.hit{outline:3px solid var(--hot);outline-offset:3px;border-radius:2px}
+@media(max-width:680px){#lks li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="links"><div class="in"><h2>🔗 How the sliders affect each other</h2>
+<p>When you move one slider, these formulas move others. “Start” means the values before you moved anything, so dragging back undoes the change. If you set a linked slider yourself, your value becomes its new start.</p>
+<p>Formulas marked <span class="kind">guess</span> are rules of thumb. Switch off any that don’t match what you see in real life. Results are rounded and stay within each slider’s range.</p>
+<ul id="lks"></ul></div></section>
+<div id="moved" role="status"></div>
 <script>{
 const $=i=>document.getElementById(i),KEY='dp-calc-1';
 // id,label,hint,default,min,max,step,group
@@ -134,7 +149,7 @@ const D=Object.fromEntries(F.map(f=>[f[0],f[3]]));
 let v={...D},now={};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.v&&s.r!==3){for(const[k,o]of s.r===2?[['skool',75],['skfee',10]]:[['mem',100],['views',500],['other',22],['skool',75],['skfee',10]])if(s.v[k]===o)delete s.v[k]}for(const f of F)if(Number.isFinite(s.v?.[f[0]]))v[f[0]]=s.v[f[0]];for(const k in s.now||{})if(Number.isFinite(s.now[k]))now[k]=s.now[k]}catch(e){}
 now.members??=v.mem;now.subs??=v.subs;now.paid??=v.paid;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({r:3,v,now}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({r:3,v,now,links:{on:linkOn,off:[...off],A}}))}catch(e){}};
 const n=x=>Math.round(x).toLocaleString('en-GB'),gbp=x=>(Math.round(x)<0?'−£':'£')+n(Math.abs(x)),pl=(k,w)=>n(k)+' '+w+(Math.round(k)===1?'':'s');
 function sess(p){const gross=p*v.price,fee=gross*v.tickfee/100,ta=v.ta*v.rate*v.hrs,pool=gross-fee-v.room-ta,tr=Math.max(v.rate*v.hrs,pool*v.share/100),y=pool-tr,part=Math.max(0,y)*v.pp/100;return{gross,fee,ta,pool,tr,part,you:y-part}}
 function calc(){
@@ -159,19 +174,50 @@ const fromPos=(f,t)=>{if(!wide(f))return t;const q=f[4]+(f[5]-f[4])*(t/1000)**4,
 const field=k=>{const f=FM[k];return`<div class="v"><label for="n-${k}">${f[1]}${f[2]?`<small>${f[2]==='guess'?'<b>guess</b>':f[2]}</small>`:''}</label><span class="st"><button data-f="${k}" data-d="-1" aria-label="Less: ${f[1]}">−</button><input type="number" inputmode="decimal" id="n-${k}" min="${f[4]}" max="${f[5]}" step="any"><button data-f="${k}" data-d="1" aria-label="More: ${f[1]}">+</button></span><input type="range" id="l-${k}" aria-label="${f[1]} slider" ${wide(f)?'min="0" max="1000" step="1"':`min="${f[4]}" max="${f[5]}" step="${f[6]}"`}></div>`};
 $('bmc').innerHTML=B.map(b=>`<div class="b ${b[2]}" id="block-${b[0]}" style="background:var(--${b[0]})"><h3>${EM[b[0]]} ${b[1]}</h3><textarea id="t-${b[0]}" aria-label="${b[1]} notes" rows="4"></textarea><div class="vals">${b[3].map(field).join('')}</div><p class="o" id="o-${b[0]}"></p></div>`).join('')+'<div class="sum" id="sum"></div>';
 for(const b of B){const t=$('t-'+b[0]),fit=()=>{if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};t.value=notes[b[0]];fit();t.addEventListener('input',()=>{notes[b[0]]=t.value;fit();try{localStorage.setItem(KEY+'-notes',JSON.stringify(notes))}catch(e){}})}
-$('bmc').addEventListener('click',e=>{const q=e.target.closest('button[data-f]');if(!q)return;const f=FM[q.dataset.f];v[f[0]]=Math.min(f[5],Math.max(f[4],+(v[f[0]]+q.dataset.d*f[6]).toFixed(2)));fill();update()});
+$('bmc').addEventListener('click',e=>{const q=e.target.closest('button[data-f]');if(!q)return;const f=FM[q.dataset.f];change(f,Math.min(f[5],Math.max(f[4],+(v[f[0]]+q.dataset.d*f[6]).toFixed(2))))});
 $('main').innerHTML=F.filter(f=>f[7]==='main').map(f=>`<div class="sl"><label for="r-${f[0]}">${f[1]}<b id="q-${f[0]}"></b></label><input type="range" id="r-${f[0]}" min="${f[4]}" max="${f[5]}" step="${f[6]}"></div>`).join('');
 // Show v[k] in every control for it, except the one being used.
 const show=(f,skip)=>{const k=f[0],a=$('n-'+k),l=$('l-'+k),r=$('r-'+k);if(a!==skip)a.value=v[k];if(l!==skip)l.value=toPos(f,v[k]);l.setAttribute('aria-valuetext',v[k].toLocaleString('en-GB'));if(r&&r!==skip)r.value=v[k]};
 const fill=()=>{for(const f of F)show(f)};
+// Linked sliders. Each rule sets one target t from its sources s. a = values at the start, z = values now.
+// Working from the start, not the last step, stops rounding errors building up while you drag.
+// Rules run in this order, so a target that feeds another rule must come first.
+const nm=k=>k==='dollar'?'Membership price':FM[k][1].replace(/ \(.*\)/,''),fm=(k,q)=>{const l=FM[k][1],t=q.toLocaleString('en-GB',{maximumFractionDigits:2,minimumFractionDigits:l.includes('£')&&q%1?2:0});return l.includes('£')?'£'+t:l.includes('(%)')?t+'%':t};
+const LK=[
+{t:'p',s:['price'],f:(a,z)=>a.p*Math.sqrt(a.price/z.price),fx:'Start people × √(start price ÷ new price)',now:(a,z)=>`${fm('p',a.p)} × √(${fm('price',a.price)} ÷ ${fm('price',z.price)})`,why:'A dearer ticket puts some people off, but not everyone. Doubling the price loses about 3 in 10 people.'},
+{t:'ta',s:['p'],f:(a,z)=>a.ta+Math.ceil(z.p/12)-Math.ceil(a.p/12),fx:'Start assistants + 1 for each extra group of 12 people',now:(a,z)=>`${fm('ta',a.ta)} + ${pl(Math.ceil(z.p/12),'group')} now − ${pl(Math.ceil(a.p/12),'group')} at the start`,why:'In a hands-on session people get stuck, and one assistant can only help so many. A part-filled group counts as a group.'},
+{t:'room',s:['hrs'],f:(a,z)=>a.room*z.hrs/a.hrs,fx:'Start room cost × new hours ÷ start hours',now:(a,z)=>`${fm('room',a.room)} × ${fm('hrs',z.hrs)} ÷ ${fm('hrs',a.hrs)}`,why:'Rooms are usually hired by the hour. Switch this off if your venue charges a flat fee.'},
+{t:'x',s:['goal'],f:(a,z)=>{a.y=sess(z.p).you;return a.y>0?Math.max(Math.min(a.x,C.be),Math.round(a.x+(z.goal-a.goal)/a.y)):a.x},fx:'Start sessions + change in goal ÷ what you keep per session',now:(a,z)=>a.y>0?`${fm('x',a.x)} + (${gbp(z.goal)} − ${gbp(a.goal)}) ÷ ${gbp(a.y)}`:'You lose money on each session, so more won’t help',why:'Extra profit has to come from somewhere, and each session adds a known amount. A lower goal won’t take you below break-even.',sum:1},
+{t:'other',s:['x'],f:(a,z)=>a.x?a.other*z.x/a.x:a.other,fx:'Start tickets × new sessions ÷ start sessions',now:(a,z)=>a.x?`${fm('other',a.other)} × ${fm('x',z.x)} ÷ ${fm('x',a.x)}`:'No sessions at the start to compare with',why:'Every session gets its own Eventbrite listing, so more sessions means more chances to be found.'},
+{t:'reach',s:['posts'],f:(a,z)=>a.reach*Math.sqrt(Math.max(1,a.posts)/Math.max(1,z.posts)),fx:'Start reach × √(start posts ÷ new posts)',now:(a,z)=>`${fm('reach',a.reach)} × √(${Math.max(1,a.posts)} ÷ ${Math.max(1,z.posts)})`,why:'Posts compete with each other for attention. Doubling them brings about 40% more views in total, not 100%.'},
+{t:'views',s:['subs'],f:(a,z)=>a.views*Math.sqrt(Math.max(1,z.subs)/Math.max(1,a.subs)),fx:'Start views × √(new subscribers ÷ start subscribers)',now:(a,z)=>`${fm('views',a.views)} × √(${n(Math.max(1,z.subs))} ÷ ${n(Math.max(1,a.subs))})`,why:'Subscribers give a video its first views, but many never watch. Four times the subscribers brings about twice the views.'},
+{t:'paid',s:['mem','dollar'],f:(a,z)=>Math.min(z.mem,(a.mem?a.paid*z.mem/a.mem:a.paid)*Math.sqrt(Math.max(.05,a.dollar)/Math.max(.05,z.dollar))),fx:'Start paying members × new members ÷ start members × √(start price ÷ new price)',now:(a,z)=>`${fm('paid',a.paid)} × ${n(z.mem)} ÷ ${n(a.mem||z.mem||1)} × √(${fm('dollar',Math.max(.05,a.dollar))} ÷ ${fm('dollar',Math.max(.05,z.dollar))})`,why:'The same share of members pays as you grow, and fewer pay if the price goes up. It can’t be more than your total members.'},
+{t:'skfee',s:['dollar'],f:(a,z)=>a.skfee+22.5/Math.max(.05,z.dollar)-22.5/Math.max(.05,a.dollar),fx:'Start cut + 22.5p as a share of the new price − 22.5p as a share of the start price',now:(a,z)=>{const q=d=>(22.5/Math.max(.05,d)).toFixed(1)+'%';return`${fm('skfee',a.skfee)} + ${q(z.dollar)} − ${q(a.dollar)}`},why:'This assumes Skool takes a percentage plus a flat 30 cents, about 22.5p, per payment. That takes a big bite out of $1 and a small one out of $20. Check your plan’s current fees.'}];
+const RT=Object.fromEntries(LK.map(q=>[q.t,q]));
+let linkOn=true,off=new Set(),A={};
+const anchor=q=>{const o={[q.t]:v[q.t]};for(const k of q.s)o[k]=v[k];if(q.t==='x')o.y=C.s.you;A[q.t]=o},anchorAll=()=>LK.forEach(anchor);
+let gest=null,tm;
+const clearMoved=()=>{clearTimeout(tm);gest=null;$('moved').textContent='';for(const e of document.querySelectorAll('.v.hit'))e.classList.remove('hit')};
+function change(f,val,skip){const k=f[0];if(gest?.k!==k){clearMoved();gest={k,from:{...v}}}
+ v[k]=val;if(RT[k])anchor(RT[k]);show(f,skip);
+ if(linkOn){const ch=new Set([k]);for(const q of LK){if(q.t===k||off.has(q.t)||!q.s.some(i=>ch.has(i)))continue;const a=A[q.t],g=FM[q.t],raw=q.f(a,v),same=q.s.every(i=>a[i]===v[i]);
+  const to=same?a[q.t]:Math.min(g[5],Math.max(g[4],+(Math.round(raw/g[6])*g[6]).toFixed(2)));if(to!==v[q.t]){v[q.t]=to;ch.add(q.t);show(g)}}}
+ const mv=LK.map(q=>q.t).filter(t=>t!==k&&v[t]!==gest.from[t]);for(const q of LK)$('n-'+q.t).closest('.v').classList.toggle('hit',mv.includes(q.t));
+ $('moved').innerHTML=mv.length?`🔗 Also moved: ${mv.map(t=>`${nm(t)} ${fm(t,gest.from[t])} → <b>${fm(t,v[t])}</b>`).join(', ')}. <a href="#links">Why?</a>`:'';
+ clearTimeout(tm);tm=setTimeout(clearMoved,6000);update()}
+$('lks').innerHTML=LK.map(q=>`<li id="lk-${q.t}"><div><label><input type="checkbox" data-t="${q.t}"><span>${q.s.map(nm).join(' and ')} → ${nm(q.t)}</span></label><p>${q.why}</p></div><div><p><span class="kind${q.sum?' sum-':''}">${q.sum?'arithmetic':'guess'}</span></p><p class="fx">${q.fx}</p><p class="now" id="lw-${q.t}"></p></div></li>`).join('');
+function links(){$('lk-all').checked=linkOn;for(const q of LK){const on=linkOn&&!off.has(q.t),li=$('lk-'+q.t),i=li.querySelector('input');i.checked=!off.has(q.t);i.disabled=!linkOn;li.classList.toggle('off',!on);$('lw-'+q.t).textContent=on?`Now: ${q.now(A[q.t],v)} → ${fm(q.t,v[q.t])}`:`Off. ${nm(q.t)} stays at ${fm(q.t,v[q.t])}.`}}
+// Switching a link on or off never moves a slider. It starts again from the current values.
+$('lk-all').addEventListener('change',e=>{linkOn=e.target.checked;anchorAll();clearMoved();links();save()});
+$('lks').addEventListener('change',e=>{const t=e.target.dataset.t;e.target.checked?off.delete(t):off.add(t);anchor(RT[t]);clearMoved();links();save()});
 for(const f of F){const k=f[0],a=$('n-'+k),l=$('l-'+k),r=$('r-'+k);
- a.addEventListener('input',()=>{const q=parseFloat(a.value);if(Number.isFinite(q)){v[k]=Math.min(f[5],Math.max(f[4],q));show(f,a);update()}});
+ a.addEventListener('input',()=>{const q=parseFloat(a.value);if(Number.isFinite(q))change(f,Math.min(f[5],Math.max(f[4],q)),a)});
  a.addEventListener('change',()=>{a.value=v[k]});
- l.addEventListener('input',()=>{v[k]=fromPos(f,+l.value);show(f,l);update()});
- if(r)r.addEventListener('input',()=>{v[k]=+r.value;show(f,r);update()})}
+ l.addEventListener('input',()=>change(f,fromPos(f,+l.value),l));
+ if(r)r.addEventListener('input',()=>change(f,+r.value,r))}
 const P={'📍 Where I am now':{},'🌆 Four cities':{x:8,other:40,posts:12,vids:12,goal:500},'🏢 Add a company workshop':{w:1},'🐢 Cautious':{p:7,views:100,buy:2,ta:0}};
 $('pre').innerHTML=Object.keys(P).map(k=>`<button data-k="${k}">${k}</button>`).join('');
-$('pre').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;v={...D,...P[k]};fill();update();$('canvas').scrollIntoView()});
+$('pre').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;v={...D,...P[k]};C=calc();anchorAll();clearMoved();fill();update();$('canvas').scrollIntoView()});
 const KR=[
 ['🌱 Grow an audience that wants to learn',()=>[['members','Skool members',C.g?C.g.M:v.mem],['paid','Paying Skool members',Math.max(10,Math.round((C.g?C.g.M:v.mem)*Math.min(1,v.mem?v.paid/v.mem:0)))],['vids','Videos published this month',C.g?C.g.vd:v.vids],['subs','YouTube subscribers',C.g?C.g.subs:v.subs],['posts','LinkedIn posts this month',C.g?C.g.q:v.posts]]],
 ['🎓 Get trainers paid and learners skilled',()=>[['trainers','Active paid trainers',C.g?Math.max(1,Math.ceil(C.g.k/v.pt)):1],['learners','Paying learners this month',Math.max(v.p,(C.g?C.g.k:v.x)*v.p)],['rating','Average session rating out of 5',4.5]]],
@@ -250,6 +296,7 @@ function update(){C=calc();const s=C.s,g=C.g,pr=C.profit(v.x);
  const m=Math.max(6,v.x+2,Number.isFinite(C.be)?Math.min(40,C.be+3):0);let t='<tr><th>Sessions</th><th>Money in</th><th>Costs</th><th>Profit</th></tr>';for(let x=0;x<=m;x++)t+=`<tr><td>${x}</td><td>${gbp(C.In(x))}</td><td>${gbp(C.Out(x))}</td><td>${gbp(C.profit(x))}</td></tr>`;$('tab').innerHTML=t;
  for(const k of['x','p','price','share'])$('q-'+k).textContent=v[k];const set=(k,t)=>$('o-'+k).textContent=t;set('kp',`Trainers earn ${gbp(v.x*s.tr)} a month`);set('cs',`Needs ${n(seats)} tickets, expects ${n(demand)}`);set('co',`Costs: ${gbp(Math.round(C.In(v.x))-Math.round(pr))} a month`);set('re',`Money in: ${gbp(C.In(v.x))} a month`);
  $('sum').style.cssText=pr<0?'background:#b3122b;color:#fff':'background:#0c6b3c;color:#fff';$('sum').textContent=`${pr<0?'🔻':'🎉'} ${gbp(C.In(v.x))} in − ${gbp(Math.round(C.In(v.x))-Math.round(pr))} costs = ${gbp(pr)} ${pr<0?'loss':'profit'} a month`;$('bp').textContent=(pr<0?'🔻 Loss ':'💰 Profit ')+gbp(Math.abs(pr));$('bb').textContent='⚖️ Break-even '+(C.be===Infinity?'never':n(C.be));
- recs();bars();draw();save()}
+ recs();bars();links();draw();save()}
+anchorAll();try{const q=JSON.parse(localStorage.getItem(KEY)||'{}').links;if(q){linkOn=q.on!==false;off=new Set((q.off||[]).filter(t=>RT[t]));for(const t in q.A||{})if(RT[t]&&q.A[t]?.[t]!=null&&Object.keys(A[t]).every(i=>Number.isFinite(q.A[t][i])))A[t]=q.A[t]}}catch(e){}
 fill();update();const ro=new ResizeObserver(draw);ro.observe($('chart'));
 }</script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></body></html>
