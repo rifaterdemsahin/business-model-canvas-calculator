@@ -34,7 +34,7 @@
   const nav = document.createElement('nav');
   nav.id = 'menu';
   nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = link('index.html', 'Home') + link('calculator.html', 'Calculator') +
+  nav.innerHTML = link('index.html', 'Home') + link('calculator.html', 'Calculator') + link('review.html', 'Review') +
     group('The canvas', blocks) + group('The numbers', numbers);
   script.before(nav);
 
