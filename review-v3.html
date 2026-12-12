@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version 3: community first, business second | Delivery Pilot review</title>
+<meta name="description" content="Version 3 of the Delivery Pilot review: community-first customer development, the full business model canvas, delivery time, HyperFrames and reverse response marketing.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/menu.css">
+<style>
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .tag.my{background:var(--ka);color:var(--ink)}
+  .tag.bench{background:var(--ch);color:var(--ink)}
+  .tag.assume{background:var(--kp);color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;font-size:15px}
+  .verdict{border:3px solid var(--ink);border-radius:8px;padding:6px 20px;margin:18px 0;background:var(--bg)}
+  .verdict p{font-size:19px;max-width:none;margin:14px 0}
+  .verdict b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:22px;letter-spacing:-.01em}
+  .callout{border-left:6px solid var(--hot);padding:4px 0 4px 18px;margin:20px 0;max-width:none}
+  .callout p{max-width:none}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 42px;margin:22px 0}
+  .card{background:var(--soft);border-radius:8px;padding:16px 18px}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0}
+  .kpi{padding:14px;border-radius:8px;background:var(--soft)}
+  .kpi .num{font-size:36px;display:block}
+  .bad{color:#b3122b;font-weight:700}.good{color:#0c6b3c;font-weight:700}
+  .report-table th,.report-table td{padding:9px 12px 9px 0;font-size:15px}
+  .report-table td:first-child{min-width:170px}
+  .report-table tr.group td{font-weight:700;background:var(--soft);border-top:2px solid var(--ink)}
+  .plan-list{list-style:none;padding:0;margin:0}
+  .plan-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:18px 0;margin:0}
+  .plan-list .step{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:42px;font-weight:800;line-height:1;color:var(--hot)}
+  .plan-list h3{margin-bottom:4px}.plan-list p{margin-bottom:6px}
+  .source-list li{margin-bottom:10px}
+  .warnbox{border:2px solid var(--hot);border-radius:8px;padding:14px 18px;background:var(--tint);margin:18px 0}
+  .warnbox p:last-child{margin-bottom:0}
+  .small{font-size:14px}
+  .bmc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+  .bmc-card{padding:14px;border-radius:6px;color:var(--ink)}
+  .bmc-card h3{margin:0 0 8px;font-size:18px}
+  .bmc-card p{font-size:14px;line-height:1.42;margin:0 0 7px;max-width:none}
+  .bmc-card p:last-child{margin-bottom:0}
+  .bmc-card b{font-weight:700}
+  .section-feedback{margin:20px 0 0;border-top:1px solid var(--line);padding-top:12px}
+  .section-feedback label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .section-feedback .sf-hint{font-weight:400;color:var(--mute)}
+  .section-feedback textarea{width:100%;min-height:68px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;resize:vertical}
+  .section-feedback textarea:focus{border-color:var(--ink)}
+  body{padding-bottom:86px}
+  .sf-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px max(5vw,16px);background:var(--ink);color:var(--bg);box-shadow:0 -4px 18px rgba(0,0,0,.18)}
+  .sf-bar b{font-weight:700}
+  .sf-bar button{min-height:40px;padding:0 14px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .sf-bar button#sf-copy-all{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .sf-bar button:disabled{opacity:.4;cursor:not-allowed}
+  .sf-bar #sf-status{font-size:14px;opacity:.9}
+  @media(max-width:900px){.bmc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.plan-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}.plan-list .step{font-size:32px}}
+  @media(max-width:620px){.bmc-grid{grid-template-columns:minmax(0,1fr)}body{padding-bottom:124px}}
+</style>
+</head>
+<body>
+<script src="assets/menu.js"></script>
+<main style="--key:var(--kp)">
+<header class="band" style="background:var(--kp)">
+<div class="in">
+<p class="mute"><a href="index.html">Business model canvas</a> / <a href="review.html">Sceptical review</a> / Version 3</p>
+<p style="margin:0 0 8px"><span class="vbadge">Version 3</span> <span class="mute">12 Dec 2026 · current</span></p>
+<h1>Community first, business second</h1>
+<p class="lead">The first job is not to build a business. It is to be <b>close to the community</b> and learn what works. This version puts the whole business model canvas, your delivery time, the customer-development stage, HyperFrames and reverse response marketing in one place. The numbers are validation numbers, not a profit forecast.</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+<a class="btn" href="review-v2.html">Read version 2</a>
+<a class="btn" href="review-v1.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Read version 1</a>
+<a class="btn" href="calculator.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Open the calculator</a>
+</div>
+<nav class="version-nav" aria-label="Review versions">
+<a href="review.html">All versions</a>
+<a href="review-v1.html">Version 1</a>
+<a href="review-v2.html">Version 2</a>
+<a href="review-v3.html" aria-current="page">Version 3 (current)</a>
+</nav>
+<div class="legend">
+<span><span class="tag my">my number</span> you gave it</span>
+<span><span class="tag bench">benchmark</span> external data</span>
+<span><span class="tag assume">assumption</span> my estimate</span>
+</div>
+<p class="small" style="margin-top:14px;max-width:70ch"><b>Every section has a feedback box.</b> Notes save in this browser. The bar at the bottom copies all the sections you filled in, ready to paste into the chat.</p>
+</div>
+</header>
+
+<section class="band soft"><div class="in">
+<h2>Verdict in three lines</h2>
+<div class="verdict">
+<p><b>1.</b> You are in <b>Customer Discovery, moving into early Validation</b>: 55 community members, 5 paying $1, 11 paid class seats and 6,676 YouTube views. The output now is <b>validated learning</b>, not £1,500 profit. The business numbers from version 2 are the later scorecard.</p>
+<p><b>2.</b> Your time is the scarce resource: <b>10 hours a week, about 43 hours a month</b>. At current scale the effective rate is around <b>£3.70–£4.30 an hour</b> before HyperFrames or editor costs. That is the price of learning, not a wage. The community-first phase has to be time-boxed and measured.</p>
+<p><b>3.</b> <b>HyperFrames and reverse response marketing</b> can make the YouTube test affordable — target <b>1–2 hours of your time per video</b>, one long video and two Shorts a week, one desired response and one call to action per video. But speed is not demand: measure <b>view → join</b> and <b>$1 → $39</b>, not output.</p>
+</div>
+<div class="section-feedback" data-section="verdict" data-title="Verdict">
+<label for="sf-verdict">Feedback on this section <span class="sf-hint">(what's wrong, missing, or worth keeping?)</span></label>
+<textarea id="sf-verdict" rows="2" placeholder="e.g. The effective rate should include the HyperFrames subscription. I disagree that profit is the later scorecard."></textarea>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What changed from version 2</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Dimension</th><th>Version 2</th><th>Version 3</th></tr></thead>
+<tbody>
+<tr><td>Primary focus</td><td>The pilot-network business model</td><td><b>Being close to the community</b> and learning what works</td></tr>
+<tr><td>Numbers</td><td>£1,500 profit target</td><td><b>Validation metrics</b>: paid seats, repeat rate, $1 upgrade, pilot applications, view-to-join</td></tr>
+<tr><td>Business model canvas</td><td>Implicit in the report</td><td><b>All nine blocks</b>, with what is true now, what is being tested and the metric</td></tr>
+<tr><td>Your time</td><td>A capacity check</td><td><b>Itemised delivery time</b>: class, VIP, cohort, content, interviews, pilots, admin</td></tr>
+<tr><td>Content</td><td>YouTube-first</td><td><b>YouTube + HyperFrames + reverse response marketing</b>, with the desired response first</td></tr>
+<tr><td>Feedback</td><td>One box at the end</td><td><b>A box in every section</b>, with one copy-all bar</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><b>Version 2 is still useful:</b> it is the “business later” model, with the pilot share, the £1 upgrade threshold and the 400–600 member target. Version 3 is the “learn now” model. Do not optimise the v2 profit numbers until the v3 validation gates are met.</p></div>
+<div class="section-feedback" data-section="changes" data-title="What changed from version 2">
+<label for="sf-changes">Feedback on this section</label>
+<textarea id="sf-changes" rows="2" placeholder="e.g. Add a row for the community rituals. The v2 business model is still the goal."></textarea>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>1. The whole business model canvas</h2>
+<p>All nine blocks: <b>Customer Segments, Value Propositions, Channels, Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partners and Cost Structure</b>. The colours match the calculator. Each block says what is true now, what is being tested and the metric that decides it. The current figures are your numbers <span class="tag my">my number</span>; the tests and metrics are estimates <span class="tag assume">assumption</span>.</p>
+<div class="bmc-grid">
+<div class="bmc-card" style="background:var(--cs)"><h3>👥 Customer segments</h3>
+<p><b>Now:</b> office workers in Cambridge, Oxford, London and Reading; career switchers; aspiring Delivery Pilots; small companies.</p>
+<p><b>Test:</b> which segment pays, repeats and refers.</p>
+<p><b>Metric:</b> paid seats, repeat rate, pilot applications.</p></div>
+<div class="bmc-card" style="background:var(--vp)"><h3>💎 Value propositions</h3>
+<p><b>Now:</b> learners automate a real task; pilots earn by marketing and delivering; companies get a half-day on their own tasks.</p>
+<p><b>Test:</b> which promise converts to paid and repeat business.</p>
+<p><b>Metric:</b> class conversion, $1 → $39 upgrade.</p></div>
+<div class="bmc-card" style="background:var(--ch)"><h3>📣 Channels</h3>
+<p><b>Now:</b> LinkedIn 30,000; YouTube 750 subscribers and 222 average views; Skool 55; Cambridge onsite; pilots 0.</p>
+<p><b>Test:</b> practical YouTube series with HyperFrames; LinkedIn; paid classes.</p>
+<p><b>Metric:</b> view → join, class → community.</p></div>
+<div class="bmc-card" style="background:var(--cr)"><h3>❤️ Customer relationships</h3>
+<p><b>Now:</b> community, weekly builds, feedback loops, $1 Starter and a pilot path.</p>
+<p><b>Test:</b> rituals, member wins, direct feedback, onboarding.</p>
+<p><b>Metric:</b> activation, 30-day retention, upgrade.</p></div>
+<div class="bmc-card" style="background:var(--re)"><h3>💰 Revenue streams</h3>
+<p><b>Now:</b> $1 (5 payers = £2.25 net), classes (£30 × 11 = £173 net), workshops 0.</p>
+<p><b>Test:</b> $39 Premium, $99 VIP, £35 class, £800 workshop.</p>
+<p><b>Metric:</b> willingness to pay, upgrade, repeat.</p></div>
+<div class="bmc-card" style="background:var(--kr)"><h3>🧰 Key resources</h3>
+<p><b>Now:</b> your 10 hours a week, brand, content library, HyperFrames, course kit, venue and community.</p>
+<p><b>Test:</b> can a pilot deliver without you?</p>
+<p><b>Metric:</b> pilot-led class rating, owner hours per class.</p></div>
+<div class="bmc-card" style="background:var(--ka)"><h3>⚡ Key activities</h3>
+<p><b>Now:</b> customer interviews, YouTube, community, paid sessions, pilot recruiting.</p>
+<p><b>Test:</b> 20 interviews, 4 paid sessions, one long video and two Shorts a week.</p>
+<p><b>Metric:</b> learning per hour, joins per hour.</p></div>
+<div class="bmc-card" style="background:var(--kp)"><h3>🤝 Key partners</h3>
+<p><b>Now:</b> trainers and pilots, the sixth-form college, Skool, HyperFrames, a Claude/Anthropic partner claim that is not yet verified.</p>
+<p><b>Test:</b> pilot agreement, workshop partner, certification partner.</p>
+<p><b>Metric:</b> signed partners, pilot retention.</p></div>
+<div class="bmc-card" style="background:var(--co)"><h3>💸 Cost structure</h3>
+<p><b>Now:</b> Skool £6.75, software £60, videos £120, room $25, trainer 40%, plus your time.</p>
+<p><b>Test:</b> HyperFrames/editor cost and cost per learning.</p>
+<p><b>Metric:</b> cash cost per validated learning, cost per join.</p></div>
+</div>
+<div class="section-feedback" data-section="canvas" data-title="Business Model Canvas">
+<label for="sf-canvas">Feedback on this section <span class="sf-hint">(say which block)</span></label>
+<textarea id="sf-canvas" rows="2" placeholder="e.g. Customer segments should include recruiters. Key partners: the Claude partner is now confirmed. Cost structure needs the HyperFrames price."></textarea>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>2. Your time, including delivery</h2>
+<p>This is the itemised 10-hour week. Delivery time is split between you and the pilot; the point is to see what you are actually buying with your time. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Activity</th><th class="n">Your hours / month</th><th class="n">Pilot hours / month</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Public class</td><td class="n">2.0</td><td class="n">10.0</td><td>2 classes × 1h admin for you; 4h delivery + 1h marketing for the pilot</td></tr>
+<tr><td>VIP 1-on-1s</td><td class="n">1.5</td><td class="n">0</td><td>2 VIPs × 0.75h; cap at 4 while validating</td></tr>
+<tr><td>Community cohort</td><td class="n">5.0</td><td class="n">0</td><td>2 sessions × 2.5h</td></tr>
+<tr><td>Community async</td><td class="n">4.0</td><td class="n">0</td><td>DMs, posts, onboarding, member wins</td></tr>
+<tr><td>YouTube long video</td><td class="n">8.7</td><td class="n">0</td><td>1 a week × 2h with HyperFrames/editor; 4h if you edit yourself</td></tr>
+<tr><td>Shorts</td><td class="n">4.3</td><td class="n">0</td><td>2 a week × 0.5h, cut from the long video</td></tr>
+<tr><td>Customer interviews</td><td class="n">4.0</td><td class="n">0</td><td>8 × 30 minutes a month</td></tr>
+<tr><td>Pilot management</td><td class="n">3.0</td><td class="n">0</td><td>5 pilots × 0.6h; 6h at 10 pilots</td></tr>
+<tr><td>Admin and email</td><td class="n">3.0</td><td class="n">0</td><td>Billing, questions, operations</td></tr>
+<tr><td>Sales and partners</td><td class="n">3.0</td><td class="n">0</td><td>Venues, workshops, follow-up</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>37.5</b></td><td class="n"><b>10.0</b></td><td><b>5.8h buffer against 43.3h</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The delivery time per unit</h3><ul class="small">
+<li><b>Public class:</b> 4h pilot delivery + 1h pilot marketing; 1h owner admin.</li>
+<li><b>VIP:</b> 0.75h owner (30-minute call + 15-minute notes).</li>
+<li><b>Community cohort:</b> 2.5h owner per session.</li>
+<li><b>Workshop:</b> 8h pilot delivery; 1h owner admin.</li>
+</ul></div>
+<div class="card"><h3>What breaks the week</h3><ul class="small">
+<li><b>Editing yourself:</b> +8.7h for the long video, taking you to 46.2h. Over capacity.</li>
+<li><b>10 pilots and 4 VIPs:</b> 37.5 + 3 + 1.5 = 42h. Fits, with almost no buffer.</li>
+<li><b>2 long videos a week:</b> +8.7h. Fails unless editing is fully outsourced.</li>
+<li><b>HyperFrames is the lever:</b> it buys back the editing hours, not the ideas or the community time.</li>
+</ul></div>
+</div>
+<div class="callout"><p><b>Current effective rate:</b> at the calculator defaults (two £30 classes, 11 seats, 5 × $1), contribution is about £348 and profit about £161, or <b>£3.72/h at 43.3h</b> (about £4.30/h at the itemised 37.5h). If you add £200/month of editing, the cash profit disappears. That is why this phase is an investment in learning, and why the 90-day gates matter. <span class="tag assume">assumption</span></p></div>
+<div class="section-feedback" data-section="time" data-title="Your time and delivery">
+<label for="sf-time">Feedback on this section <span class="sf-hint">(hours, delivery split, opportunity cost)</span></label>
+<textarea id="sf-time" rows="2" placeholder="e.g. The class is 3h, not 4h. I edit in 1h already. A VIP takes 1.5h including follow-up."></textarea>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>3. Customer development: what stage are we in?</h2>
+<p>The business is not in “company building”. It is in <b>Customer Discovery</b>, moving into <b>early Validation</b>. The stages follow Steve Blank’s customer development model. The paid onsite sessions and the online community are the research lab: they are how you find out what works and what does not. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Stage</th><th>Question</th><th>Where you are</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><b>Customer Discovery</b></td><td>Is this a real problem, for a real segment, with a promise they understand?</td><td class="good">Now</td><td>55 members, 11 paid class seats, class feedback, community conversations</td></tr>
+<tr><td><b>Customer Validation</b></td><td>Will they pay repeatedly, and can you repeat the sale?</td><td>Early</td><td>5 × $1; no $39 Premium yet; repeat attendance not measured</td></tr>
+<tr><td><b>Customer Creation</b></td><td>Can you create demand at scale?</td><td>Later</td><td>YouTube 222 average views; pilots 0; LinkedIn 30k</td></tr>
+<tr><td><b>Company Building</b></td><td>Can it run without you in the room?</td><td>Later</td><td>You deliver; no pilot bench; 10h/week</td></tr>
+</tbody>
+</table>
+</div>
+<h3>The five experiments that matter now</h3>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Hypothesis</th><th>Test</th><th>Success metric</th><th class="n">Now</th><th>Next</th></tr></thead>
+<tbody>
+<tr><td>People will pay £30–35 for a hands-on class</td><td>4 paid Cambridge sessions, 11 seats each</td><td>36+ paid seats and 30% repeat</td><td class="n">11 paid</td><td>4 sessions at £35</td></tr>
+<tr><td>$1 identifies serious people</td><td>14-day Starter sprint, then $39</td><td>15% upgrade within 30 days</td><td class="n">5 × $1</td><td>Track the upgrade</td></tr>
+<tr><td>Practical career/build videos attract the right people</td><td>One long video and two Shorts a week for 8 weeks, HyperFrames</td><td>400 average views, 2% view → join</td><td class="n">222 average</td><td>Run the series</td></tr>
+<tr><td>Pilots will market and deliver for a share</td><td>Recruit 10, activate 5, one class each</td><td>5 active pilots, 1 class each</td><td class="n">0</td><td>Pilot agreement and kit</td></tr>
+<tr><td>Companies will pay £800 for a workshop</td><td>2 proposals from class attendees</td><td>1 paid workshop</td><td class="n">0</td><td>Ask every guest</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The learning budget</h3><p>For the next 90 days, treat <b>~112–130 owner hours</b> (37.5–43.3 × 3) and roughly <b>£300–£500 a month</b> of cash as a learning budget. Target <b>five clear validated or invalidated hypotheses</b>. That is about <b>23–26 hours and £180–£300 per learning</b>. <span class="tag assume">assumption</span></p></div>
+<div class="card"><h3>What we measure now vs later</h3><p><b>Now:</b> interviews, paid seats, repeat rate, $1 → $39 upgrade, pilot applications, view → join, community activation. <b>Later:</b> members, Premium, VIP, churn, profit. Do not report the later numbers as if they are current performance.</p></div>
+</div>
+<div class="section-feedback" data-section="customer-development" data-title="Customer development">
+<label for="sf-customer-development">Feedback on this section</label>
+<textarea id="sf-customer-development" rows="2" placeholder="e.g. I have already done 12 interviews. The repeat rate is 40%. Add a stage for community-led growth."></textarea>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>4. YouTube, HyperFrames and reverse response marketing</h2>
+<p>The channel data is the same as version 2: <b>30 listed videos, 6,676 views, 222.5 average, 42 comments, top video 602</b>. The difference here is the production method and the job of each video. <span class="tag my">my number</span></p>
+<div class="kpis">
+<div class="kpi"><span class="num">6,676</span>views across 30 listed videos</div>
+<div class="kpi"><span class="num">222.5</span>average views per video</div>
+<div class="kpi"><span class="num">42</span>comments (0.63%)</div>
+<div class="kpi"><span class="num">750</span>subscribers</div>
+</div>
+<div class="grid2">
+<div class="card"><h3>What HyperFrames changes</h3><ul class="small">
+<li><b>Production time:</b> target 1–2h of your time per video, down from about 4h, by turning HTML/CSS scenes into video and reusing the report, lessons and data. <span class="tag assume">assumption</span></li>
+<li><b>Formats:</b> 60–90 second explainers, data videos, member/pilot stories, captions and Shorts cut from the long video.</li>
+<li><b>Test:</b> one long video and two Shorts a week for four weeks; track your hours, views and view → join.</li>
+<li><b>Not solved:</b> the idea, the hook and the offer. HyperFrames makes production faster, not the thinking better.</li>
+</ul></div>
+<div class="card"><h3>Reverse response marketing</h3><p>Start from the <b>response you want</b>, then work backwards: desired response → proof → mechanism → hook → CTA. One video, one response. A “become a Delivery Pilot” video is not judged on views; it is judged on <b>pilot applications</b>. A build video is judged on <b>$1 Starter signups</b>. <span class="tag assume">assumption</span></p></div>
+</div>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Audience</th><th>Desired response</th><th>Proof to show</th><th>CTA</th><th>Metric</th></tr></thead>
+<tbody>
+<tr><td>Career switcher</td><td>Join the $1 Starter</td><td>A real build and a member win</td><td>“Start for $1”</td><td>View → Starter</td></tr>
+<tr><td>Aspiring pilot</td><td>Apply to be a pilot</td><td>A pilot’s first class and share</td><td>“Apply after your first build”</td><td>View → application</td></tr>
+<tr><td>Local learner</td><td>Book a Cambridge class</td><td>Room, laptops, what you build</td><td>“Book the next session”</td><td>View → booking</td></tr>
+<tr><td>Company</td><td>Ask for a workshop</td><td>A team case study</td><td>“Ask about a team day”</td><td>View → enquiry</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Content pillars:</b> become a Delivery Pilot (1/month), build the thing (2/month), get the job (1/month), pilot case study (1/month). The weekly long video rotates them; Shorts are cut from the long video. <span class="tag assume">assumption</span></p>
+<div class="warnbox"><p><b>Cost check:</b> HyperFrames pricing is not in this model. Budget £0–£100 a month until you confirm it, and include it in the fixed costs if it is paid. The test is not “can we make more videos?” It is “does the response rate improve enough to justify the tool and the hours?” <span class="tag assume">assumption</span></p></div>
+<div class="section-feedback" data-section="youtube" data-title="YouTube, HyperFrames and reverse response marketing">
+<label for="sf-youtube">Feedback on this section</label>
+<textarea id="sf-youtube" rows="2" placeholder="e.g. HyperFrames is free for us. The CTA should be the class booking, not $1. Shorts already bring half the joins."></textarea>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>5. The 90-day validation scorecard</h2>
+<p>This is the scorecard for the community-first phase. It is deliberately not the business scorecard. The business numbers sit underneath as the later target. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Metric</th><th class="n">Now</th><th class="n">90-day gate</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Customer interviews</td><td class="n">0 tracked</td><td class="n">20</td><td>You cannot validate a promise you have not heard back</td></tr>
+<tr><td>Paid class seats</td><td class="n">11</td><td class="n">36</td><td>Four sessions at ~9 paid seats; willingness to pay</td></tr>
+<tr><td>Repeat attendees</td><td class="n">Not measured</td><td class="n">30%</td><td>A one-off class is a talk; repeat is a product</td></tr>
+<tr><td>Community members</td><td class="n">55</td><td class="n">100</td><td>Enough surface area for feedback and upgrades</td></tr>
+<tr><td>$1 payers</td><td class="n">5</td><td class="n">20</td><td>The qualification tier is working if people take it</td></tr>
+<tr><td>$1 → $39 upgrade</td><td class="n">0 (no $39 yet)</td><td class="n">15% in 30 days</td><td>The $1 is a filter only if it leads somewhere</td></tr>
+<tr><td>Pilot applications</td><td class="n">0</td><td class="n">10</td><td>The audience pivot needs proof of interest</td></tr>
+<tr><td>Active pilots</td><td class="n">0</td><td class="n">5</td><td>Distribution and delivery leverage</td></tr>
+<tr><td>YouTube average views</td><td class="n">222</td><td class="n">400</td><td>The content-market fit test</td></tr>
+<tr><td>YouTube view → join</td><td class="n">Not measured</td><td class="n">2%</td><td>Views are vanity without a response</td></tr>
+<tr><td>Paid workshops</td><td class="n">0</td><td class="n">1</td><td>The highest-value B2B proof point</td></tr>
+<tr><td>Monthly churn</td><td class="n">Not measured</td><td class="n">&lt;5%</td><td>Retention is the first real business signal</td></tr>
+<tr><td>Your hours</td><td class="n">10/week</td><td class="n">≤10/week</td><td>The model has to fit the life you have</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>If the gates are met</h3><p>Move to <b>full Customer Validation</b>: raise Premium to $39, sell VIP at $99, start the pilot share, run two classes a month and two workshops a quarter. Use the version 2 business model for the numbers.</p></div>
+<div class="card"><h3>If the gates are not met</h3><p>Do not add cities, tiers or pilots. Narrow the segment, rewrite the promise, or change the channel. The community-first phase is allowed to end with a “no” — that is cheaper than scaling a “maybe”.</p></div>
+</div>
+<div class="section-feedback" data-section="scorecard" data-title="90-day validation scorecard">
+<label for="sf-scorecard">Feedback on this section</label>
+<textarea id="sf-scorecard" rows="2" placeholder="e.g. The 30% repeat is too low; I want 50%. Add a gate for LinkedIn replies. Remove the workshop gate."></textarea>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>6. Risks in a community-first phase</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Risk</th><th>What it looks like</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><b>Community becomes the product</b></td><td>Lots of conversation, little willingness to pay; the free/cheap tier absorbs the energy.</td><td>Keep the validation gates; ask for money early; separate community from paid delivery.</td></tr>
+<tr><td><b>$1 is too weak a filter</b></td><td>Many $1 members, few upgrades; support work with 40% Skool fees.</td><td>14-day sprint, three actions, 30-day upgrade; test $9 if &lt;7%.</td></tr>
+<tr><td><b>Your time is unpaid</b></td><td>The business looks profitable before your hours; the effective rate is £3–4/h.</td><td>Track hours; set a 90-day stop/go; compare with your contracting opportunity cost.</td></tr>
+<tr><td><b>HyperFrames quantity trap</b></td><td>More videos, same 200 views, more generic content.</td><td>One response per video; kill formats that do not produce joins or applications.</td></tr>
+<tr><td><b>Reverse response becomes clickbait</b></td><td>Hooks overpromise; the community cannot deliver on them.</td><td>Proof before promise; use real builds and real pilots; no income guarantees.</td></tr>
+<tr><td><b>Pilot quality / affiliate risk</b></td><td>Pilots deliver uneven classes; pay-for-recruitment looks like a pyramid.</td><td>Certification, QA, written terms, pay for sales and delivery only.</td></tr>
+<tr><td><b>Legal, tax, insurance</b></td><td>IR35 conflict, pilot status, public liability, DBS for the sixth-form college, Claude/Anthropic naming.</td><td>Contract review, accountant, insurance, written partner confirmation. <b>Not legal or tax advice.</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="section-feedback" data-section="risks" data-title="Risks">
+<label for="sf-risks">Feedback on this section</label>
+<textarea id="sf-risks" rows="2" placeholder="e.g. Add the risk of the venue cancelling. The IR35 risk is lower than you think because..."></textarea>
+</div>
+</div></section>
+
+<section class="band soft" id="plan"><div class="in">
+<h2>7. The next 90 days, ranked by learning</h2>
+<ol class="plan-list">
+<li><div class="step">1</div><div><h3>Run 20 customer interviews</h3><p><b>Weeks 1–6.</b> Talk to members, class attendees, lapsed members, aspiring pilots and two companies. Ask what they paid for, what they would pay for, what stopped them, and who else they would recommend. Thirty minutes each.</p><p class="small">Why first: the community-first phase is a research project. Interviews are the cheapest way to find out which promise is real before you build more content.</p></div></li>
+<li><div class="step">2</div><div><h3>Run four paid sessions at £35</h3><p><b>Weeks 1–8.</b> Two a month, 11 seats, with a pilot shadowing and then leading one. Track paid seats, show-ups, repeat intent and what people ask for next. If a session does not fill, run it online or postpone; do not subsidise an empty room.</p><p class="small">Why second: the paid class is the clearest signal you have. It tests price, promise and delivery at the same time.</p></div></li>
+<li><div class="step">3</div><div><h3>Run the $1 Starter sprint and measure the upgrade</h3><p><b>Weeks 1–6.</b> $1 for 14 days, three actions (watch, build, share), then $39 or out. Track the 30-day upgrade rate. If it is below 7%, test $9 or drop the tier. If it is above 15%, the qualification model is working.</p><p class="small">Why third: this settles the $1 argument with data instead of opinion.</p></div></li>
+<li><div class="step">4</div><div><h3>Recruit 10 pilot applicants and activate 5</h3><p><b>Weeks 1–10.</b> Pitch the pilot path in the community and on YouTube. Require a completed build, a short conversation and a shadowed class. Give them the pilot kit, the share terms and one class each.</p><p class="small">Why fourth: the audience pivot only counts if people apply. Five active pilots is the first proof that the network can deliver.</p></div></li>
+<li><div class="step">5</div><div><h3>Build the HyperFrames + reverse response engine</h3><p><b>Weeks 1–12.</b> One long video and two Shorts a week, one desired response per video, one CTA. Use HyperFrames to keep your time to 1–2 hours per video. Target 400 average views and 2% view → join. Kill any format that does not move a response after four attempts.</p><p class="small">Why fifth: YouTube is the scalable top of funnel, but only if production speed turns into a repeatable series.</p></div></li>
+</ol>
+<div class="grid2">
+<div class="card"><h3>Day-90 decision</h3><p>If the gates are met, move to full Customer Validation and use the version 2 business model. If not, narrow the segment, rewrite the promise, or stop. A clear “no” after 90 days is a result, not a failure.</p></div>
+<div class="card"><h3>What not to do yet</h3><ul class="small">
+<li>Do not add Oxford, London or Reading.</li>
+<li>Do not launch $99 VIP at scale.</li>
+<li>Do not recruit 10 pilots before 5 work.</li>
+<li>Do not chase £1,500 profit before the validation gates.</li>
+</ul></div>
+</div>
+<div class="section-feedback" data-section="plan" data-title="90-day plan">
+<label for="sf-plan">Feedback on this section</label>
+<textarea id="sf-plan" rows="2" placeholder="e.g. Swap the order: pilots before classes. I can run 4 sessions, not 2. Add a LinkedIn experiment."></textarea>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>8. Sources and method</h2>
+<ul class="source-list small">
+<li><b>YouTube:</b> your channel report, 12 December 2026, page 1–30 of 41 videos: 6,676 views, 222.5 average, 42 comments, top video 602. <span class="tag my">my number</span></li>
+<li><b>Skool:</b> Hobby $9/month with 10% + $0.30 per payment; Pro $99/month with 2.9% + $0.30. Checked December 2026. <a href="https://www.skool.com/pricing">skool.com/pricing</a> and <a href="https://revenuegeeks.com/software/skool/pricing">RevenueGeeks</a>.</li>
+<li><b>Market prices:</b> median $39/month across 868 Skool listings (September 2026); AI communities median $67/month, from <a href="https://aifunnelinsider.com/skool-community-price-index/">AI Funnel Insider</a>. <span class="tag bench">benchmark</span></li>
+<li><b>Time, conversion, HyperFrames cost and learning budget:</b> estimates, not measured. Replace them with real numbers. <span class="tag assume">assumption</span></li>
+<li><b>Exchange rate:</b> $1 = £0.75. <span class="tag assume">assumption</span></li>
+</ul>
+<p class="mute">This is a business analysis, not legal, tax, insurance or investment advice. Verify the contract, tax position, insurance, pilot terms and trademark use with a qualified professional before acting.</p>
+<div class="section-feedback" data-section="sources" data-title="Sources and method">
+<label for="sf-sources">Feedback on this section</label>
+<textarea id="sf-sources" rows="2" placeholder="e.g. Add the HyperFrames pricing link. Use a live exchange rate. The YouTube data is from the last 30, not all 41."></textarea>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>9. Overall: what should change next?</h2>
+<p>Use this box for anything that does not fit a section — the one thing you want changed before version 4.</p>
+<div class="section-feedback" data-section="overall" data-title="Overall / next">
+<label for="sf-overall">Overall feedback</label>
+<textarea id="sf-overall" rows="3" placeholder="e.g. Make the next version a one-page community dashboard, not another long report. The priority is the pilot experiment."></textarea>
+</div>
+</div></section>
+</main>
+<footer class="band soft"><div class="in pager"><a href="review-v2.html">← Version 2</a><a href="review.html">All versions →</a></div></footer>
+
+<div class="sf-bar" id="sf-bar" data-version="Version 3 — community first, business second">
+<b id="sf-count">0 sections noted</b>
+<button id="sf-copy-all" type="button" disabled>📋 Copy all feedback</button>
+<button id="sf-clear-all" type="button" disabled>Clear</button>
+<span id="sf-status" role="status" aria-live="polite"></span>
+</div>
+<script src="assets/section-feedback.js"></script>
+</body>
+</html>
