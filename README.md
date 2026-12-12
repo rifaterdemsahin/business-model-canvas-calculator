@@ -6,6 +6,7 @@ A live business model canvas for Delivery Pilot, with a page explaining each ide
 - [Open the calculator](https://rifaterdemsahin.github.io/business-model-canvas-calculator/calculator.html)
 - [Review hub: all versions](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review.html)
 - [Version 3: community first, business second (current)](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v3.html)
+- [Version 4: review workspace (highlight, note, generate a prompt)](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v4.html)
 - [Version 2: the Delivery Pilot network (previous)](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v2.html)
 - [Version 1: the original review](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v1.html)
 
@@ -25,6 +26,7 @@ A live business model canvas for Delivery Pilot, with a page explaining each ide
 
 - [Review hub: versions and what changed](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review.html)
 - [Version 3: community-first customer development, canvas and delivery time](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v3.html)
+- [Version 4: highlight the review, attach notes and generate a revision prompt](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v4.html)
 - [Version 2: pilots, YouTube and the $1 qualification tier](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v2.html)
 - [Version 1: the original owner-delivered review](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v1.html)
 - [How a session splits](https://rifaterdemsahin.github.io/business-model-canvas-calculator/concepts/session-split.html)
@@ -40,10 +42,12 @@ A live business model canvas for Delivery Pilot, with a page explaining each ide
 - [`review-v1.html`](review-v1.html): the original review — owner-delivered, LinkedIn-first, against the $1 tier
 - [`review-v2.html`](review-v2.html): the previous review — pilot network, YouTube-first, $1 as a qualification tier
 - [`review-v3.html`](review-v3.html): the current review — community-first customer development, the full canvas, delivery time, HyperFrames and per-section feedback
+- [`review-v4.html`](review-v4.html): the review workspace — highlight text, attach notes and generate a prompt for the next version
 - [`concepts/`](concepts): one page for each canvas block and each calculation
 - [`assets/menu.js`](assets/menu.js): the shared top menu. Add a page here and it appears everywhere
 - [`assets/feedback.js`](assets/feedback.js): the shared feedback box used by the review hub and v2
 - [`assets/section-feedback.js`](assets/section-feedback.js): the per-section feedback and copy-all bar used by v3
+- [`assets/annotate.js`](assets/annotate.js): the highlight, note and prompt layer used by v4
 - [`assets/menu.css`](assets/menu.css) and [`assets/site.css`](assets/site.css): menu and page styles
 
 There is no build step. A push to `main` deploys the site to GitHub Pages through [`static.yml`](.github/workflows/static.yml).
