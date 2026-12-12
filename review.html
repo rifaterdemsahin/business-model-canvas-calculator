@@ -37,6 +37,16 @@
   .warnbox{border:2px solid var(--hot);border-radius:8px;padding:14px 18px;background:var(--tint);margin:18px 0}
   .warnbox p:last-child{margin-bottom:0}
   .small{font-size:14px}
+  .feedback{max-width:820px}
+  .feedback label{display:block;font-weight:700;margin:16px 0 6px}
+  .feedback textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.45;resize:vertical}
+  .feedback textarea::placeholder{color:var(--mute)}
+  .fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+  .fb-row button{min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+  .fb-row button#fb-clear{background:transparent;color:var(--ink)}
+  .fb-row button:hover{text-decoration:underline}
+  .fb-row button:disabled{opacity:.5;cursor:not-allowed}
+  #fb-status{font-size:15px}
   @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.plan-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}.plan-list .step{font-size:32px}}
 </style>
 </head>
@@ -292,7 +302,95 @@
 </ul>
 <p class="mute">This is a business analysis, not legal, tax, insurance or investment advice. Verify the contract, tax position, insurance and trademark use with a qualified professional before acting.</p>
 </div></section>
+
+<section class="band" id="feedback" style="background:var(--vp)">
+<div class="in">
+<h2>Feedback for the analyst</h2>
+<p>Correct a number, challenge an assumption, or say what to change next. The copy button puts it in a format you can paste straight back into the chat.</p>
+<div class="feedback">
+<label for="fb-numbers">Numbers or claims that don't add up</label>
+<textarea id="fb-numbers" rows="4" placeholder="e.g. Room is actually £45 a session, not £18.75. The class had 11 paid, 3 no-shows."></textarea>
+<label for="fb-missing">What's missing or wrong</label>
+<textarea id="fb-missing" rows="4" placeholder="e.g. I already have 2 VIPs. Insurance is £400 a year. The sixth-form college needs a DBS check."></textarea>
+<label for="fb-next">What I want changed next</label>
+<textarea id="fb-next" rows="4" placeholder="e.g. Rebuild the 12-month funnel around two classes a month and a £35 ticket."></textarea>
+<div class="fb-row">
+<button id="fb-copy" type="button">📋 Copy feedback</button>
+<button id="fb-clear" type="button">Clear</button>
+<span id="fb-status" class="mute" role="status" aria-live="polite"></span>
+</div>
+<p class="small mute">Saved in this browser only. Nothing is sent until you paste it into the chat.</p>
+</div>
+</div>
+</section>
 </main>
 <footer class="band soft"><div class="in pager"><a href="calculator.html">← Open the updated calculator</a><a href="index.html">Back to the canvas →</a></div></footer>
+<script>
+(() => {
+  const ids = ['fb-numbers', 'fb-missing', 'fb-next'];
+  const key = 'dp-review-feedback-v1';
+  const fields = ids.map(id => document.getElementById(id));
+  const status = text => { document.getElementById('fb-status').textContent = text; };
+  const save = () => {
+    try {
+      const data = {};
+      ids.forEach((id, i) => data[id] = fields[i].value);
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch (e) {}
+  };
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || '{}');
+    ids.forEach((id, i) => { if (typeof data[id] === 'string') fields[i].value = data[id]; });
+  } catch (e) {}
+  fields.forEach(field => field.addEventListener('input', save));
+  const build = () => {
+    const [numbers, missing, next] = fields.map(field => field.value.trim());
+    return [
+      'Feedback on the Delivery Pilot review',
+      'Page: ' + location.href,
+      'Copied: ' + new Date().toLocaleString('en-GB'),
+      '',
+      '1. Numbers or claims that don\'t add up:',
+      numbers || '(none)',
+      '',
+      '2. What\'s missing or wrong:',
+      missing || '(none)',
+      '',
+      '3. What I want changed next:',
+      next || '(none)'
+    ].join('\n');
+  };
+  const copied = () => { status('Copied. Paste it into the chat.'); setTimeout(() => status(''), 4000); };
+  document.getElementById('fb-copy').addEventListener('click', async () => {
+    const text = build();
+    try {
+      await navigator.clipboard.writeText(text);
+      copied();
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        copied();
+      } catch (e2) {
+        status('Copy blocked. Select the text and copy it manually.');
+      }
+      area.remove();
+    }
+  });
+  document.getElementById('fb-clear').addEventListener('click', () => {
+    if (!confirm('Clear all feedback?')) return;
+    fields.forEach(field => field.value = '');
+    save();
+    status('Cleared.');
+    setTimeout(() => status(''), 2000);
+  });
+})();
+</script>
 </body>
 </html>
