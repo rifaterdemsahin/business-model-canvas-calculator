@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version 2: the Delivery Pilot network | Business model canvas</title>
+<meta name="description" content="Version 2 of the Delivery Pilot review: pilots who market and deliver for a share, YouTube-first, $1 as a qualification tier, and what it takes to build a business.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/menu.css">
+<style>
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .tag.my{background:var(--ka);color:var(--ink)}
+  .tag.bench{background:var(--ch);color:var(--ink)}
+  .tag.assume{background:var(--kp);color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;font-size:15px}
+  .verdict{border:3px solid var(--ink);border-radius:8px;padding:6px 20px;margin:18px 0;background:var(--bg)}
+  .verdict p{font-size:19px;max-width:none;margin:14px 0}
+  .verdict b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:22px;letter-spacing:-.01em}
+  .callout{border-left:6px solid var(--hot);padding:4px 0 4px 18px;margin:20px 0;max-width:none}
+  .callout p{max-width:none}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 42px;margin:22px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+  .card{background:var(--soft);border-radius:8px;padding:16px 18px}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0}
+  .kpi{padding:14px;border-radius:8px;background:var(--soft)}
+  .kpi .num{font-size:36px;display:block}
+  .bad{color:#b3122b;font-weight:700}.good{color:#0c6b3c;font-weight:700}
+  .report-table th,.report-table td{padding:9px 12px 9px 0;font-size:15px}
+  .report-table td:first-child{min-width:180px}
+  .report-table tr.group td{font-weight:700;background:var(--soft);border-top:2px solid var(--ink)}
+  .plan-list{list-style:none;padding:0;margin:0}
+  .plan-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:18px 0;margin:0}
+  .plan-list .step{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:42px;font-weight:800;line-height:1;color:var(--hot)}
+  .plan-list h3{margin-bottom:4px}.plan-list p{margin-bottom:6px}
+  .source-list li{margin-bottom:10px}
+  .warnbox{border:2px solid var(--hot);border-radius:8px;padding:14px 18px;background:var(--tint);margin:18px 0}
+  .warnbox p:last-child{margin-bottom:0}
+  .small{font-size:14px}
+  .feedback{max-width:820px}
+  .feedback label{display:block;font-weight:700;margin:16px 0 6px}
+  .feedback textarea,.feedback select{width:100%;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.45}
+  .feedback textarea{min-height:110px;resize:vertical}
+  .feedback textarea::placeholder{color:var(--mute)}
+  .fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+  .fb-row button{min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+  .fb-row button#fb-clear{background:transparent;color:var(--ink)}
+  .fb-row button:hover{text-decoration:underline}
+  #fb-status{font-size:15px}
+  @media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.plan-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}.plan-list .step{font-size:32px}}
+</style>
+</head>
+<body>
+<script src="assets/menu.js"></script>
+<main style="--key:var(--ka)">
+<header class="band" style="background:var(--ka)">
+<div class="in">
+<p class="mute"><a href="index.html">Business model canvas</a> / <a href="review.html">Sceptical review</a> / Version 2</p>
+<p style="margin:0 0 8px"><span class="vbadge">Version 2</span> <span class="mute">12 Dec 2026 · current</span></p>
+<h1>The Delivery Pilot network</h1>
+<p class="lead">The audience changes from learners to <b>Delivery Pilots who market and deliver for a share</b>. You focus on YouTube and the community. The $1 tier becomes a qualification deposit, not the business. This version tests whether that model actually creates a business.</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+<a class="btn" href="review-v1.html">Read version 1</a>
+<a class="btn" href="calculator.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Open the calculator</a>
+<a class="btn" href="#plan" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">90-day plan</a>
+</div>
+<nav class="version-nav" aria-label="Review versions">
+<a href="review.html">All versions</a>
+<a href="review-v1.html">Version 1</a>
+<a href="review-v2.html" aria-current="page">Version 2 (current)</a>
+</nav>
+<div class="legend">
+<span><span class="tag my">my number</span> you gave it</span>
+<span><span class="tag bench">benchmark</span> external data</span>
+<span><span class="tag assume">assumption</span> my estimate</span>
+</div>
+</div>
+</header>
+
+<section class="band soft"><div class="in">
+<h2>Verdict in three lines</h2>
+<div class="verdict">
+<p><b>1.</b> The pilot network is the right answer to a 10-hour week, but <b>a 30% revenue share is a real pay cut</b>: each pilot-referred Premium member leaves you £18.27 instead of £26.10, so you need about <b>43% more volume</b> to stand still. It only works if pilots bring <b>incremental</b> members and classes, not the ones you would have sold anyway.</p>
+<p><b>2.</b> YouTube is not yet an engine. The channel has <b>30 listed videos, 6,676 views, 222 average views, 42 comments</b>. At 1–2% view-to-join it produces <b>9–18 members a month</b> at the current cadence. Getting to 30–45 needs roughly <b>2× the views or 2× the cadence</b> — and an editor, because you cannot edit eight videos a month inside 10 hours.</p>
+<p><b>3.</b> $1 works as a <b>qualification deposit</b>, not a revenue tier. At 40 joins a month it beats a free tier only if about <b>7%+ upgrade to $39 within 30 days</b>. The £1,500 profit target needs roughly <b>34–36 Premium members and 8 VIPs, plus 2 classes and 2 workshops a month</b>, with about £317 of fixed costs — a 400–600 member community, not 55.</p>
+</div>
+<p class="mute">All figures are before tax and before your own time unless they say £/hour. Not legal, tax or insurance advice. The YouTube figures are the ones you supplied on 12 December 2026; the rest are labelled estimates.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What changed from version 1</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Dimension</th><th>Version 1</th><th>Version 2</th></tr></thead>
+<tbody>
+<tr><td>Audience</td><td>Learners and office workers</td><td><b>Delivery Pilots</b> who learn, market and deliver</td></tr>
+<tr><td>Acquisition</td><td>LinkedIn-first</td><td><b>YouTube-first</b> plus pilots and LinkedIn</td></tr>
+<tr><td>$1 tier</td><td>A mistake; drop it</td><td>A <b>qualification deposit</b>; test the upgrade, not the revenue</td></tr>
+<tr><td>Delivery</td><td>You deliver classes and 1-on-1s</td><td><b>Pilots deliver</b>; you do YouTube, community and QA</td></tr>
+<tr><td>Revenue share</td><td>Trainer keeps 40% of the class</td><td>Pilots keep <b>30% of membership net</b> and <b>20% of class/workshop net</b> they originate</td></tr>
+<tr><td>Capacity</td><td>Your 10 hours</td><td>Your 10 hours <b>plus pilot hours</b>; editing outsourced</td></tr>
+<tr><td>12-month target</td><td>~22 Premium, 8 VIP, 2 classes</td><td>~34–36 Premium members, 8 VIPs, 2 classes and 2 workshops a month; 400–600 members</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warnbox"><p><b>The uncomfortable bit:</b> version 2 does not make the business easier; it makes it more scalable. You trade margin for distribution. If the pilots do not bring new demand, the share is just a 30% discount on your own sales.</p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>1. The pivot: who does what, and who gets paid</h2>
+<div class="grid3">
+<div class="card"><h3>You</h3><ul class="small"><li>YouTube: one long video a week plus Shorts.</li><li>Community: cohort, onboarding, wins, retention.</li><li>Pilot recruiting, QA and partnerships.</li><li>Target: 10 hours a week, no routine class delivery.</li></ul></div>
+<div class="card"><h3>Delivery Pilots</h3><ul class="small"><li>Learn the material and deliver local classes.</li><li>Market the community in their city and online.</li><li>Refer members and source workshops.</li><li>Earn 30% of membership net, 20% of class/workshop net.</li></ul></div>
+<div class="card"><h3>Members</h3><ul class="small"><li>Enter through $1 Starter, a 14-day qualification sprint.</li><li>Upgrade to $39 Premium for the weekly build.</li><li>Upgrade to $99 VIP for a monthly 1-on-1.</li><li>Apply to become a pilot when they have a win.</li></ul></div>
+</div>
+<h3>What the money looks like</h3>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Line</th><th class="n">Gross</th><th class="n">Skool / costs</th><th class="n">Net</th><th class="n">Pilot share</th><th class="n">You keep</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>Premium $39</td><td class="n">£29.25</td><td class="n">£3.15</td><td class="n">£26.10</td><td class="n">£7.83</td><td class="n">£18.27</td><td>30% of net, recurring</td></tr>
+<tr><td>VIP $99</td><td class="n">£74.25</td><td class="n">£7.65</td><td class="n">£66.60</td><td class="n">£19.98</td><td class="n">£46.62</td><td>30% of net, recurring</td></tr>
+<tr><td>Class £35 × 11</td><td class="n">£385.00</td><td class="n">£181.42</td><td class="n">£203.58</td><td class="n">£40.72</td><td class="n">£162.86</td><td>Pilot markets; trainer paid separately</td></tr>
+<tr><td>Workshop £800</td><td class="n">£800.00</td><td class="n">£480.00</td><td class="n">£320.00</td><td class="n">£64.00</td><td class="n">£256.00</td><td>Pilot sources; trainer paid separately</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">A pilot who both trains and markets a £35 class earns £176.44 (40% trainer share plus 20% of your net). A pilot who sources and delivers a workshop earns £544 (60% trainer share plus 20% sourcing). Those are strong pilot earnings; the owner keeps the remaining £162.86 or £256 for about an hour of admin. <span class="tag assume">assumption</span></p>
+<div class="callout"><p><b>Share vs volume:</b> a direct Premium member gives you £26.10; a pilot-referred one gives you £18.27. You need <b>1.43 pilot members for every direct member</b> just to match revenue. The pilot programme is only worth it if it grows the pie by more than 43%. Track pilot-sourced cohorts separately; do not pay a share on members you would have closed yourself.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>2. YouTube: the numbers you gave me</h2>
+<p>This is the first version that uses the channel data directly. The sample is page 1–30 of 41 videos, supplied on 12 December 2026. <span class="tag my">my number</span></p>
+<div class="kpis">
+<div class="kpi"><span class="num">6,676</span>views across 30 listed videos</div>
+<div class="kpi"><span class="num">222.5</span>average views per video</div>
+<div class="kpi"><span class="num">42</span>comments in total (0.63%)</div>
+<div class="kpi"><span class="num">602</span>views on the top video</div>
+<div class="kpi"><span class="num">750</span>subscribers</div>
+</div>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Top 5 videos</th><th class="n">Views</th><th class="n">Comments</th><th>Why it worked</th></tr></thead>
+<tbody>
+<tr><td>The UK Junior Dev Crash Is a J-Curve</td><td class="n">602</td><td class="n">3</td><td>Specific career fear + a hopeful thesis</td></tr>
+<tr><td>How to Build an AI to Automate LinkedIn Job Hunt</td><td class="n">555</td><td class="n">3</td><td>Immediate job outcome, buildable</td></tr>
+<tr><td>AI No-Code: Build Your Own AI Solutions</td><td class="n">457</td><td class="n">2</td><td>Practical build, no-code audience</td></tr>
+<tr><td>The Agentic Era: Build a Digital Workforce</td><td class="n">422</td><td class="n">2</td><td>Big shift + a build path</td></tr>
+<tr><td>How Close Is Local AI to Claude? (Hybrid Plan)</td><td class="n">396</td><td class="n">0</td><td>Specific comparison + a plan</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>What the data says</h3><ul class="small">
+<li><b>Practical career and build content wins.</b> The top five are job-hunt, build-along or career-shift videos. They account for 2,432 views, or 36% of the sample.</li>
+<li><b>Celebrity and news commentary does not.</b> The Jimmy Carr, Tony Robbins, Ben Affleck and red-tape videos got 212, 32, 11 and 13 views. The Elon video (349) is the exception, not the rule.</li>
+<li><b>Comments are very low.</b> 42 comments on 6,676 views is 0.63%. YouTube is a broadcast channel for you, not the community. The community has to live in Skool.</li>
+<li><b>Cadence is inconsistent.</b> Thirty videos over roughly 26 months is about 1.15 a month; the recent November–December burst is about five a month. The channel has not had a sustained series.</li>
+</ul></div>
+<div class="card"><h3>What that means for the funnel</h3><p>At 222.5 average views and four videos a month, you get <b>890 views a month</b>. At a 1% view-to-join rate that is <b>8.9 members</b>; at 2%, <b>17.8</b>; at 5%, <b>44.5</b>. The current channel is therefore a <b>10–20 member a month</b> channel, not a 30–45 one. To get 30–45 from YouTube alone at 1–2%, you need <b>1,500–4,500 views a month</b> — roughly 2–5× today.</p></div>
+</div>
+<h3>The YouTube funnel, with the numbers</h3>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Scenario</th><th class="n">Views / month</th><th class="n">At 1% join</th><th class="n">At 2% join</th><th class="n">What it takes</th></tr></thead>
+<tbody>
+<tr><td>Today: 4 videos × 222 views</td><td class="n">890</td><td class="n">9</td><td class="n">18</td><td>Current cadence and topic mix</td></tr>
+<tr><td>2 videos a week × 222 views</td><td class="n">1,780</td><td class="n">18</td><td class="n">36</td><td>Double the cadence; editing help needed</td></tr>
+<tr><td>2 videos a week × 400 views</td><td class="n">3,200</td><td class="n">32</td><td class="n">64</td><td>Cadence + better titles/thumbnails + CTA</td></tr>
+<tr><td>2 videos a week × 500 views</td><td class="n">4,000</td><td class="n">40</td><td class="n">80</td><td>A real series and a repeatable format</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>What needs to happen on YouTube:</b> one long video a week plus two Shorts, all on practical career/build themes, every video ending with the same $1 Starter call to action. The top topics are “get the job”, “build the thing” and “become a Delivery Pilot”. The channel does not need more AI news; it needs a series with a clear next step. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Content pillar</th><th>What it does</th><th>Example</th><th class="n">Cadence</th></tr></thead>
+<tbody>
+<tr><td><b>Become a Delivery Pilot</b></td><td>Recruits the audience you now want: pilots who market and deliver</td><td>“What a Delivery Pilot does, and what the share looks like”</td><td class="n">1 / month</td></tr>
+<tr><td><b>Build the thing</b></td><td>Proves the skill and gives learners a win</td><td>“Build an AI agent for your job in 20 minutes”</td><td class="n">2 / month</td></tr>
+<tr><td><b>Get the job</b></td><td>Attracts career switchers; your strongest historical topic</td><td>“The AI job-hunt system that got replies”</td><td class="n">1 / month</td></tr>
+<tr><td><b>Pilot case study</b></td><td>Proof for both learners and pilots</td><td>“A pilot’s first £500 class, start to finish”</td><td class="n">1 / month</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">The weekly long video rotates these four pillars; the cadence is a guide, not a second upload schedule. Shorts are cut from the long video, not made separately.</p>
+<div class="warnbox"><p><b>Do not count AdSense.</b> At 6,676 views and 750 subscribers the channel is nowhere near meaningful ad revenue. YouTube is a top-of-funnel asset; the business is the community, classes and pilot network.</p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>3. Unit economics: the pilot share changes the answer</h2>
+<p>This table shows the owner’s take after the pilot share. Direct sales keep the full net; the share is the price of distribution. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Line</th><th class="n">Gross</th><th class="n">Fees / costs</th><th class="n">Pilot share</th><th class="n">You keep</th><th class="n">Your hours</th><th class="n">£ / hour</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="8">Memberships — qualification and core</td></tr>
+<tr><td>Starter $1</td><td class="n">£0.75</td><td class="n">£0.30</td><td class="n">£0</td><td class="n">£0.45</td><td class="n">0.1</td><td class="n bad">£4.50</td><td>Qualification only; never a revenue line.</td></tr>
+<tr><td>Premium $39</td><td class="n">£29.25</td><td class="n">£3.15</td><td class="n">£7.83</td><td class="n">£18.27</td><td class="n">0.5</td><td class="n good">£36.54</td><td>Works if the cohort is group delivery; at 2h it is £9.14/h.</td></tr>
+<tr><td>VIP $99</td><td class="n">£74.25</td><td class="n">£7.65</td><td class="n">£19.98</td><td class="n">£46.62</td><td class="n">0.75</td><td class="n good">£62.16</td><td>Strong, but cap at 4–8; each one costs real time.</td></tr>
+<tr class="group"><td colspan="8">Pilot-delivered sessions</td></tr>
+<tr><td>Class £35 × 11</td><td class="n">£385.00</td><td class="n">£181.42</td><td class="n">£40.72</td><td class="n">£162.86</td><td class="n">1.0</td><td class="n good">£162.86</td><td>Leverage: the pilot does the 4-hour delivery and marketing.</td></tr>
+<tr><td>Workshop £800</td><td class="n">£800.00</td><td class="n">£480.00</td><td class="n">£64.00</td><td class="n">£256.00</td><td class="n">1.0</td><td class="n good">£256.00</td><td>Best leverage; unproven and needs a pilot who can sell.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The target, with fixed costs</h3><p>Fixed costs: Skool £6.75, software £60, editing four videos at £50 = £200, ads/misc £50. Total about <b>£317 a month</b>. At <b>34 Premium + 8 VIP + 2 classes + 2 workshops</b>, owner contribution is about <b>£1,832</b>, leaving <b>£1,515 profit</b>. That is the first version of the plan that actually hits £1,500 after costs.</p></div>
+<div class="card"><h3>Where it still falls short</h3><p>At 30 Premium + 8 VIP + 2 classes + 1 workshop, contribution is £1,503 and profit is about <b>£1,186</b>. The extra workshop and four Premium members are the difference. If you cannot sell two workshops a month, you need ~40 Premium or a higher ticket; the pilot share has eaten the margin v1 assumed.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>4. Capacity: your 10 hours plus the pilots’ hours</h2>
+<p>The pilot model only solves capacity if the pilots actually deliver. Your week becomes YouTube, community and pilot management. Here is a realistic allocation. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Activity</th><th class="n">Hours / month</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>One long YouTube video a week</td><td class="n">17.3</td><td>4h × 4.33, including script, record, edit and upload</td></tr>
+<tr><td>One Short a week</td><td class="n">2.2</td><td>0.5h × 4.33</td></tr>
+<tr><td>Community and cohort</td><td class="n">8.0</td><td>Twice-monthly cohort plus daily async admin</td></tr>
+<tr><td>Pilot management</td><td class="n">6.0</td><td>10 pilots × 0.6h for support, QA and pipeline</td></tr>
+<tr><td>Sales and partners</td><td class="n">4.0</td><td>Workshops, venues, follow-up</td></tr>
+<tr><td>Admin and email</td><td class="n">3.0</td><td>Member questions, billing, ops</td></tr>
+<tr><td>Class admin</td><td class="n">2.0</td><td>2 classes × 1h; pilots deliver</td></tr>
+<tr><td>VIP 1-on-1s</td><td class="n">3.0</td><td>4 × 0.75h</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>45.5</b></td><td><b>105% of 43.3 hours; slightly over</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>What fits</h3><ul class="small">
+<li><b>No VIPs:</b> 42.5h; fits, barely.</li>
+<li><b>2 VIPs:</b> 44.0h; still slightly over.</li>
+<li><b>Outsource editing</b> (video drops from 4h to 1h): total 32.5h with 4 VIPs; fits with 11h buffer.</li>
+<li><b>8 VIPs with editing:</b> 35.5h; fits. Without editing, 48.5h; breaks.</li>
+</ul></div>
+<div class="card"><h3>Where it breaks</h3><ul class="small">
+<li><b>2 long videos a week</b> plus community, pilots and 4 VIPs: ~63h; fails.</li>
+<li><b>15 pilots</b> at 0.6h each plus one video a week: ~48h; fails. Cap at 10 active pilots, then hire a community manager.</li>
+<li><b>8 VIPs without an editor:</b> over capacity. Either outsource editing or cap VIP at 4.</li>
+</ul></div>
+</div>
+<p><b>The capacity decision:</b> the only way to run YouTube, 10 pilots, classes and VIPs inside 10 hours is to <b>outsource editing</b> and let pilots deliver. If you keep editing yourself, you must choose between two videos a week and a meaningful VIP tier.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>5. Pricing: $1 is a qualification product, not a tier</h2>
+<p>You are right that $1 filters some people out and gives you a way to vet the rest. The mistake in version 1 was treating it as a revenue line. The right way to use it is as a <b>14-day Starter sprint</b>: pay $1, complete three actions, then upgrade to $39 or leave. The $1 is the commitment device; the behaviour is the vetting. <span class="tag assume">assumption</span></p>
+<div class="grid2">
+<div class="card"><h3>How to run the $1 sprint</h3><ul class="small">
+<li><b>Day 0:</b> pay $1. You now have a payment method and a signal.</li>
+<li><b>Day 1:</b> watch one build session.</li>
+<li><b>Day 7:</b> submit one small build or a written use case.</li>
+<li><b>Day 14:</b> upgrade to $39 Premium or leave. No silent rolling.</li>
+<li><b>Pilot application</b> opens only after a completed build.</li>
+</ul></div>
+<div class="card"><h3>The economics</h3><p>At $1, Skool takes 40% and you keep <b>45p</b>. The tier must be async and cost you under 0.1h per member; at 0.5h it pays £0.90/h. The point is not the £45 from 100 members. The point is the upgrade rate and the pilot pipeline.</p></div>
+</div>
+<h3>$1 vs free: the upgrade threshold</h3>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Model</th><th class="n">Joins / month</th><th class="n">$1 take rate</th><th class="n">Upgrade to $39</th><th class="n">Premium / month</th><th class="n">Owner revenue / month</th></tr></thead>
+<tbody>
+<tr><td>Free tier, 5% convert</td><td class="n">40</td><td class="n">—</td><td class="n">5%</td><td class="n">2.0</td><td class="n">£52.20</td></tr>
+<tr><td>$1 Starter, 5% upgrade</td><td class="n">40</td><td class="n">60%</td><td class="n">5%</td><td class="n">1.2</td><td class="n">£42.12</td></tr>
+<tr><td>$1 Starter, 10% upgrade</td><td class="n">40</td><td class="n">60%</td><td class="n">10%</td><td class="n">2.4</td><td class="n">£73.44</td></tr>
+<tr><td>$1 Starter, 15% upgrade</td><td class="n">40</td><td class="n">60%</td><td class="n">15%</td><td class="n">3.6</td><td class="n">£104.76</td></tr>
+<tr><td>$1 Starter, 20% upgrade</td><td class="n">40</td><td class="n">60%</td><td class="n">20%</td><td class="n">4.8</td><td class="n">£136.08</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>The threshold is about 6.6%.</b> Below a ~7% upgrade rate, $1 is worse than a free tier converting at 5%. Above it, the qualification and the $1 revenue together win. That is the single number to measure in the first 60 days. If it is below 7%, test <b>$9</b> (which makes money before any upgrade) or drop the tier. <span class="tag assume">assumption</span></p>
+<div class="warnbox"><p><b>Do not promise income.</b> A pilot programme that pays people for recruiting other pilots can look like a pyramid scheme. Pay for <b>sales and delivery</b>, not for recruitment. Put the pilot terms in writing and get advice on the employment/affiliate status. <b>Not legal or tax advice.</b></p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>6. Funnel: the pilot network is the swing factor</h2>
+<p>This combines the real YouTube numbers with the benchmark rates used in version 1. The pilot line is the new engine; it is also the least proven. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Channel</th><th class="n">Now / month</th><th class="n">Target / month</th><th>What has to be true</th></tr></thead>
+<tbody>
+<tr><td>YouTube (4 videos × 222 views, 1–2% join)</td><td class="n">9–18 joins</td><td class="n">32–64</td><td>8 videos × 400 views, 1–2% join, CTA in every video</td></tr>
+<tr><td>LinkedIn (8 posts, 5% reach, 1% click, 15% join)</td><td class="n">18 joins</td><td class="n">48</td><td>12 posts, 2% click, 20% join</td></tr>
+<tr><td>Classes (2 × 11 seats, 20% join)</td><td class="n">4.4 joins</td><td class="n">8.8</td><td>4 classes a month or better conversion</td></tr>
+<tr><td>Pilots (10 active × 2 referrals)</td><td class="n">0</td><td class="n">20</td><td>10 active pilots, each bringing two members a month</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>31–40</b></td><td class="n"><b>80–130</b></td><td><b>Enough for 400–600 members with churn</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>What 400 members needs</h3><p>At 8% monthly churn, 400 members need about <b>32 replacements a month</b> just to stand still, plus growth. A realistic target is <b>45–50 new members a month</b> for 12 months. Without pilots, the current channels produce 31–40; with 10 pilots, 51–60. The pilot engine is the difference between ~300 and ~450 members.</p></div>
+<div class="card"><h3>What 34 Premium needs</h3><p>34 Premium from 400 members is an <b>8.5% conversion</b>, at the top of the benchmark. At 5% you get 20 Premium and about <b>£1,259 profit</b>, not £1,500. You either need 600+ members, a higher Premium price, or more workshops. The $1 upgrade rate and the pilot referrals have to do the heavy lifting.</p></div>
+</div>
+<div class="callout"><p><b>The honest funnel:</b> 400 members × 8.5% Premium = 34; 400 × 2% VIP = 8; plus 2 classes and 2 workshops = £1,515 profit. That is the plan. It is not a 55-member plan, and it is not a “post more on LinkedIn” plan. It is a 400–600 member, 10-pilot, YouTube-led plan.</p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>7. What needs to happen to create a business</h2>
+<p>A business is not a community with a Stripe account. It needs a paid offer with margin, repeatable acquisition, delivery leverage, retention and cash. Here is the readiness check. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Building block</th><th>Where you are</th><th>What “business” looks like</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td><b>Offer and margin</b></td><td>$1 tier, 5 Premium; £2.25/mo net</td><td>$39 Premium / $99 VIP; 34 Premium + 8 VIP; £1,500+ profit</td><td class="bad">Price and volume</td></tr>
+<tr><td><b>Acquisition</b></td><td>30k LinkedIn; 750 YouTube; 222 avg views; no pilots</td><td>45–50 joins/mo; 10 active pilots; 2× YouTube views</td><td class="bad">Pilot engine and YouTube reach</td></tr>
+<tr><td><b>Delivery</b></td><td>You deliver; 10h/week; 55 members</td><td>Pilots deliver classes; you do YouTube/community; editing outsourced</td><td class="bad">Pilot quality and editing</td></tr>
+<tr><td><b>Retention</b></td><td>Unknown; 8% churn assumed</td><td>&lt;5% monthly churn; onboarding, wins, pilot QA</td><td>Measure it</td></tr>
+<tr><td><b>Cash and ops</b></td><td>No pilot agreements; insurance/tax gaps</td><td>6-month runway; contracts, insurance, Self Assessment, VAT check</td><td>Do before scaling</td></tr>
+<tr><td><b>Measurement</b></td><td>No view→join→upgrade dashboard</td><td>Weekly: views, clicks, joins, $1 take, 30-day upgrade, churn, pilot referrals</td><td>Build the dashboard</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The one-sentence business</h3><p>“A YouTube-led community that turns AI learners into Delivery Pilots who market and deliver paid sessions for a share, with a $39/$99 membership core.” If you cannot say that in one sentence, the offer is still fuzzy.</p></div>
+<div class="card"><h3>What would make it a business, not a side project</h3><ul class="small">
+<li>60 Premium + 8 VIP + 2 classes + 2 workshops ≈ <b>£1,990 profit</b> — a 24–36 month target, at ~600 members and 10% conversion (or 1,000 members at 6%).</li>
+<li>10 active pilots, each producing 2 members/month and 1 class a quarter.</li>
+<li>Churn under 5% and a 6-month cash buffer.</li>
+<li>You at 10 hours a week, not 25.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>8. Risks specific to the pilot model</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Risk</th><th>What it looks like</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><b>Pilot share cannibalisation</b></td><td>You pay 30% on members you would have sold anyway. Revenue falls, volume does not rise.</td><td>Track pilot-sourced cohorts separately; pay only on incremental sales; compare before/after.</td></tr>
+<tr><td><b>Affiliate / MLM compliance</b></td><td>Pilots are paid to recruit pilots; income claims; no written terms.</td><td>Pay for sales and delivery, not recruitment. Written pilot agreement. No income guarantees. Get advice.</td></tr>
+<tr><td><b>Quality and brand</b></td><td>A pilot runs a poor class or gives wrong technical advice; the Delivery Pilot brand takes the hit.</td><td>Certification, scripts, QA, member ratings, a probation period.</td></tr>
+<tr><td><b>Pilot churn / member ownership</b></td><td>Pilots leave and take members or classes; attribution disputes.</td><td>Referral tracking, clear attribution, 12-month share, non-solicit terms (get legal advice).</td></tr>
+<tr><td><b>YouTube content drift</b></td><td>More celebrity/news videos; views stay at 200; no CTA; no editor.</td><td>Series format, practical career/build topics, one CTA, editor, 90-day measurement.</td></tr>
+<tr><td><b>$1 low-intent load</b></td><td>Lots of $1 members who never upgrade; support work; 40% fee.</td><td>14-day sprint, async only, 30-day upgrade target, test $9 if &lt;7%.</td></tr>
+<tr><td><b>Owner capacity</b></td><td>YouTube + pilots + community + VIPs exceed 10h/week.</td><td>Outsource editing, cap VIP at 4–8, cap pilots at 10, hire a community manager at 11+.</td></tr>
+<tr><td><b>Contract / tax / insurance</b></td><td>IR35 conflict, pilot status, public liability, DBS for the sixth-form college, Claude/Anthropic naming.</td><td>Contract review, accountant, insurance, written partner confirmation. <b>Not legal or tax advice.</b></td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="band soft" id="plan"><div class="in">
+<h2>9. The next 90 days</h2>
+<ol class="plan-list">
+<li><div class="step">1</div><div><h3>Recruit and onboard 10 founding pilots</h3><p><b>Weeks 1–6.</b> Offer 40% of membership net for the first 12 months, then 30%; 20% of class/workshop net they originate. Write the pilot agreement, set up referral tracking, and build a one-page pilot kit: what to say, what to post, how to book a class.</p><p class="small">Why first: distribution is the constraint. Ten pilots producing two members a month is worth more than another 20 LinkedIn posts.</p></div></li>
+<li><div class="step">2</div><div><h3>Turn YouTube into a series, not a pile of videos</h3><p><b>Weeks 1–12.</b> One long video a week plus two Shorts. Practical career/build themes, not celebrity news. Every video ends with the $1 Starter CTA. Hire an editor; your time goes to scripting and recording. Target 400 average views and 2% view-to-join.</p><p class="small">Why second: at 222 views you produce 9–18 members a month. At 400 views and eight videos, you produce 32–64. The editor is what makes the cadence possible.</p></div></li>
+<li><div class="step">3</div><div><h3>Run the $1 Starter sprint and measure the upgrade</h3><p><b>Weeks 1–4.</b> $1 for 14 days, three actions, then $39 or out. Track the 30-day upgrade rate. If it is below 7%, test $9 or drop the tier. Do not let $1 roll silently forever.</p><p class="small">Why third: this is the cheapest experiment you can run. It tells you whether $1 is a filter or a fantasy.</p></div></li>
+<li><div class="step">4</div><div><h3>Run two pilot-delivered classes a month at £35</h3><p><b>Weeks 2–8.</b> The pilot markets and delivers; you handle the admin and QA. At 11 seats, the owner keeps about £163 and the pilot earns about £176. If the class does not fill, run it online or postpone; do not subsidise empty rooms.</p><p class="small">Why fourth: this is the cash engine while the membership base grows. It also gives pilots a reason to join.</p></div></li>
+<li><div class="step">5</div><div><h3>Install the retention and measurement system</h3><p><b>Weeks 1–12.</b> Onboarding, weekly wins, a churn dashboard, member ratings for pilots. Track views → clicks → joins → $1 take → 30-day upgrade → churn → pilot referrals. Aim for under 5% monthly churn.</p><p class="small">Why fifth: at 8% churn you need 32 replacements a month just to stand still. Retention is the difference between a treadmill and a business.</p></div></li>
+</ol>
+<div class="grid2">
+<div class="card"><h3>Day-90 scorecard</h3><ul class="small">
+<li>10 active pilots, 20 pilot referrals a month.</li>
+<li>40 Premium, 4 VIP.</li>
+<li>2 classes a month at £35, both full.</li>
+<li>1 workshop sold or in proposal.</li>
+<li>400 average YouTube views and 2% view-to-join.</li>
+<li>£1,000/mo contribution, on track for £1,500 profit by month 12.</li>
+</ul></div>
+<div class="card"><h3>Before you scale</h3><ul class="small">
+<li>Pilot agreement and referral terms.</li>
+<li>Public liability / professional indemnity.</li>
+<li>Accountant: Self Assessment, VAT, pilot status.</li>
+<li>Written Claude/Anthropic partner confirmation.</li>
+<li>Confirm the real room + insurance + ads cost.</li>
+</ul><p class="small">These are gating checks. A pilot dispute or an insurance gap can end the business faster than a bad funnel.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What would change my mind</h2>
+<ul>
+<li><b>If 10 pilots produce 20+ incremental members a month</b>, the 30% share is cheap. Keep recruiting.</li>
+<li><b>If the $1 30-day upgrade rate is above 15%</b>, $1 is a genuine qualification product; keep it and optimise the sprint.</li>
+<li><b>If the upgrade rate is below 7%</b>, $1 is worse than free. Test $9 or drop it; do not defend it on principle.</li>
+<li><b>If YouTube cannot hold 400 average views after 90 days of a consistent series</b>, the channel is a proof asset, not an acquisition engine; put the effort into pilots and LinkedIn.</li>
+<li><b>If two workshops a month is unrealistic</b>, the £1,500 profit target needs ~40 Premium or a higher ticket; the model does not close on classes alone.</li>
+</ul>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Sources and method</h2>
+<ul class="source-list small">
+<li><b>YouTube:</b> your channel report, 12 December 2026, page 1–30 of 41 videos. 6,676 views across the 30 listed videos, 222.5 average, 42 comments, top video 602 views. <span class="tag my">my number</span></li>
+<li><b>Skool:</b> Hobby $9/month with 10% + $0.30 per payment; Pro $99/month with 2.9% + $0.30 (3.9% above $899). No separate Stripe fee. Checked December 2026. <a href="https://www.skool.com/pricing">skool.com/pricing</a> and <a href="https://revenuegeeks.com/software/skool/pricing">RevenueGeeks</a>.</li>
+<li><b>Market prices:</b> median $39/month across 868 Trending Discovery listings (September 2026), from RevenueGeeks; AI communities median $67/month across 27 tracked communities, from the <a href="https://aifunnelinsider.com/skool-community-price-index/">AI Funnel Insider price index</a>. <span class="tag bench">benchmark</span></li>
+<li><b>Exchange rate:</b> $1 = £0.75. <span class="tag assume">assumption</span></li>
+<li><b>Pilot shares, conversion rates, hours, editing costs and churn</b> are estimates, not measured from your account. Replace them with real numbers as soon as you have them. <span class="tag assume">assumption</span></li>
+</ul>
+<p class="mute">This is a business analysis, not legal, tax, insurance or investment advice. Verify the pilot agreement, tax position, insurance and trademark use with a qualified professional before acting.</p>
+</div></section>
+
+<section class="band" id="feedback" data-version="v2" data-label="Version 2 — pilot network, YouTube-first" style="background:var(--vp)">
+<div class="in">
+<h2>Feedback on version 2</h2>
+<p>Correct a number, challenge an assumption, or say what to change next. The copy button puts it in a format you can paste straight back into the chat.</p>
+<div class="feedback">
+<label for="fb-numbers">Numbers or claims that don't add up</label>
+<textarea id="fb-numbers" rows="4" placeholder="e.g. I already have 2 VIPs. The pilot share should be 20%, not 30%. The room is £45."></textarea>
+<label for="fb-missing">What's missing or wrong</label>
+<textarea id="fb-missing" rows="4" placeholder="e.g. YouTube Shorts already bring 30% of joins. I have three pilots ready. Insurance is £400 a year."></textarea>
+<label for="fb-next">What I want changed next</label>
+<textarea id="fb-next" rows="4" placeholder="e.g. Model a 20% pilot share. Build the 12-month plan around 8 pilots, not 10."></textarea>
+<div class="fb-row">
+<button id="fb-copy" type="button">📋 Copy feedback</button>
+<button id="fb-clear" type="button">Clear</button>
+<span id="fb-status" class="mute" role="status" aria-live="polite"></span>
+</div>
+<p class="small mute">Saved in this browser only. Nothing is sent until you paste it into the chat.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="band soft"><div class="in pager"><a href="review.html">← All versions</a><a href="review-v1.html">Version 1 →</a></div></footer>
+<script src="assets/feedback.js"></script>
+</body>
+</html>

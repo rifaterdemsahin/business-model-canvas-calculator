@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version 1: Delivery Pilot review | Business model canvas</title>
+<meta name="description" content="Version 1 of the sceptical Delivery Pilot review: owner-delivered classes, LinkedIn-first, and the case against the $1 tier.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/menu.css">
+<style>
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .tag.my{background:var(--ka);color:var(--ink)}
+  .tag.bench{background:var(--ch);color:var(--ink)}
+  .tag.assume{background:var(--kp);color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;font-size:15px}
+  .verdict{border:3px solid var(--ink);border-radius:8px;padding:6px 20px;margin:18px 0;background:var(--bg)}
+  .verdict p{font-size:19px;max-width:none;margin:14px 0}
+  .verdict b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:22px;letter-spacing:-.01em}
+  .callout{border-left:6px solid var(--hot);padding:4px 0 4px 18px;margin:20px 0;max-width:none}
+  .callout p{max-width:none}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 42px;margin:22px 0}
+  .card{background:var(--soft);border-radius:8px;padding:16px 18px}
+  .card p:last-child{margin-bottom:0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+  .kpi{padding:14px;border-radius:8px;background:var(--soft)}
+  .kpi .num{font-size:36px;display:block}
+  .bad{color:#b3122b;font-weight:700}.good{color:#0c6b3c;font-weight:700}
+  .report-table th,.report-table td{padding:9px 12px 9px 0;font-size:15px}
+  .report-table td:first-child{min-width:190px}
+  .report-table tr.group td{font-weight:700;background:var(--soft);border-top:2px solid var(--ink)}
+  .plan-list{list-style:none;padding:0;margin:0;counter-reset:step}
+  .plan-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:18px 0;margin:0}
+  .plan-list .step{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:42px;font-weight:800;line-height:1;color:var(--hot)}
+  .plan-list h3{margin-bottom:4px}.plan-list p{margin-bottom:6px}
+  .source-list li{margin-bottom:10px}
+  .warnbox{border:2px solid var(--hot);border-radius:8px;padding:14px 18px;background:var(--tint);margin:18px 0}
+  .warnbox p:last-child{margin-bottom:0}
+  .small{font-size:14px}
+  .feedback{max-width:820px}
+  .feedback label{display:block;font-weight:700;margin:16px 0 6px}
+  .feedback textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.45;resize:vertical}
+  .feedback textarea::placeholder{color:var(--mute)}
+  .fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+  .fb-row button{min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+  .fb-row button#fb-clear{background:transparent;color:var(--ink)}
+  .fb-row button:hover{text-decoration:underline}
+  .fb-row button:disabled{opacity:.5;cursor:not-allowed}
+  #fb-status{font-size:15px}
+  @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.plan-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}.plan-list .step{font-size:32px}}
+</style>
+</head>
+<body>
+<script src="assets/menu.js"></script>
+<main style="--key:var(--re)">
+<header class="band" style="background:var(--re)">
+<div class="in">
+<p class="mute"><a href="index.html">Business model canvas</a> / <a href="review.html">Sceptical review</a> / Version 1</p>
+<p style="margin:0 0 8px"><span class="vbadge">Version 1</span> <span class="mute">12 Dec 2026 · original review</span></p>
+<h1>Delivery Pilot: the numbers, challenged</h1>
+<p class="lead">You asked for a sceptical read, not reassurance. This is the original version: owner-delivered classes, LinkedIn-first, and the case against the $1 tier. Version 2 changes the audience and the model.</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+<a class="btn" href="review-v2.html">Read version 2 (current)</a>
+<a class="btn" href="calculator.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Open the calculator</a>
+</div>
+<nav class="version-nav" aria-label="Review versions">
+<a href="review.html">All versions</a>
+<a href="review-v1.html" aria-current="page">Version 1</a>
+<a href="review-v2.html">Version 2 (current)</a>
+</nav>
+<div class="legend">
+<span><span class="tag my">my number</span> you gave it</span>
+<span><span class="tag bench">benchmark</span> external data</span>
+<span><span class="tag assume">assumption</span> my estimate</span>
+</div>
+</div>
+</header>
+
+<section class="band" style="padding-top:0"><div class="in">
+<div class="callout"><p><b>This version is superseded by v2.</b> It assumed you deliver the classes and 1-on-1s yourself, led with LinkedIn, and recommended dropping the $1 tier. <a href="review-v2.html">Version 2</a> turns the audience into Delivery Pilots who market for a share, makes YouTube the focus, and treats $1 as a qualification tier.</p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>Verdict in three lines</h2>
+<div class="verdict">
+<p><b>1.</b> At $1 Premium and $25 VIP, membership revenue tops out at about <b>£154 a month</b> even if every one of your 55 members pays. <b>£500 a month is arithmetically impossible</b> from memberships alone; classes or workshops have to carry it.</p>
+<p><b>2.</b> The promise set — daily build sessions, weekly cohorts, monthly Cambridge meetups and VIP 1-on-1s — needs roughly <b>56–62 hours a month</b>. You have about <b>43</b>. It breaks <b>before the first VIP</b>, not at some distant scale.</p>
+<p><b>3.</b> Repriced to <b>$39 Premium / $99 VIP</b>, with two classes a month, eight VIPs and about 22 Premium members, <b>£1,500 a month is reachable in 12 months</b> — but only if the funnel produces roughly <b>400–500 members</b>. The funnel, not the price, is the real constraint.</p>
+</div>
+<p class="mute">All figures are before tax and before counting your own time, unless the line explicitly says £/hour. Not legal, tax or insurance advice.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What I used, and what I could not verify</h2>
+<div class="grid2">
+<div class="card">
+<h3>Hard inputs</h3>
+<ul class="small">
+<li>55 Skool members; 5 paying Premium; VIP count treated as <b>0</b> because your answer described the 11 people who paid for the first Cambridge class, not VIP subscribers. <span class="tag my">my number</span></li>
+<li>11 attendees at £30; trainer keeps 40%; room + insurance + ads = $25 per session (≈£18.75). <span class="tag my">my number</span></li>
+<li>10 hours a week for Delivery Pilot; goal £500/mo in 6 months, £1,500/mo in 12. <span class="tag my">my number</span></li>
+<li>LinkedIn 30,000; YouTube 750. <span class="tag my">my number</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>Gaps that weaken the model</h3>
+<ul class="small">
+<li><b>VIP count is unknown.</b> If you have VIPs, add them in the calculator; the report treats the tier as pre-revenue.</li>
+<li><b>$25 for room + insurance + ads is implausibly low.</b> Insurance is usually annual, and ads are variable. Verify the true per-session cost before trusting the class margin.</li>
+<li><b>Your hours are the biggest unknown.</b> 10 hours is a promise to yourself; a full-time contract plus delivery, sales and content usually eats more.</li>
+<li><b>No verified class-to-Skool conversion.</b> The funnel uses benchmarks for that step.</li>
+</ul>
+</div>
+</div>
+<div class="warnbox"><p><b>Skool fees changed the maths.</b> Hobby is $9/month plus <b>10% + $0.30 per payment</b>; Pro is $99/month plus 2.9% + $0.30. On a $1 payment the effective cut is 40%; on $39 it is 10.8%; on $99 it is 10.3%. A single flat “Skool cut” slider is wrong for a multi-tier community, so the calculator now computes the fee per price. <span class="tag bench">benchmark</span></p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>1. Unit economics: what each line really pays</h2>
+<p>“You keep” is after Skool/payment fees and direct delivery costs, in pounds, before tax. “Your hours” is the time you personally spend; for Premium I allocate <b>2 hours per paying member per month</b> for onboarding, support and a share of the cohort. If the full community delivery is charged to the five paying members, Premium falls to about £0.11/hour. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Line</th><th class="n">Gross</th><th class="n">Fees / costs</th><th class="n">You keep</th><th class="n">Your hours</th><th class="n">Effective £/h</th><th>Verdict</th><th>Basis</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="8">Memberships — founding prices</td></tr>
+<tr><td>Premium ($1 ≈ £0.75)</td><td class="n">£0.75</td><td class="n">£0.30</td><td class="n">£0.45</td><td class="n">2.0</td><td class="n bad">£0.23</td><td>Loses time. A filter, not a business.</td><td><span class="tag my">my</span> <span class="tag bench">bench</span> <span class="tag assume">assume</span></td></tr>
+<tr><td>VIP ($25 ≈ £18.75)</td><td class="n">£18.75</td><td class="n">£2.10</td><td class="n">£16.65</td><td class="n">0.75</td><td class="n">£22.20</td><td>Marginal. Below the class rate; one no-show wipes the margin.</td><td><span class="tag my">my</span> <span class="tag bench">bench</span> <span class="tag assume">assume</span></td></tr>
+<tr class="group"><td colspan="8">Memberships — post-founding recommendation</td></tr>
+<tr><td>Premium ($39 ≈ £29.25)</td><td class="n">£29.25</td><td class="n">£3.15</td><td class="n">£26.10</td><td class="n">2.0</td><td class="n">£13.05</td><td>Works only if the cohort is group delivery, not 1-on-1 support.</td><td><span class="tag assume">assume</span> <span class="tag bench">bench</span></td></tr>
+<tr><td>VIP ($99 ≈ £74.25)</td><td class="n">£74.25</td><td class="n">£7.65</td><td class="n">£66.60</td><td class="n">0.75</td><td class="n good">£88.80</td><td>Strong. This is the line that pays for your hours.</td><td><span class="tag assume">assume</span> <span class="tag bench">bench</span></td></tr>
+<tr class="group"><td colspan="8">In-person classes — £30 ticket, 40% trainer, 4 hours with setup</td></tr>
+<tr><td>Class, 11 seats</td><td class="n">£330.00</td><td class="n">£157.11</td><td class="n">£172.89</td><td class="n">4.0</td><td class="n good">£43.22</td><td>Good, if filled. The best proven line you have.</td><td><span class="tag my">my</span> <span class="tag bench">bench</span> <span class="tag assume">assume</span></td></tr>
+<tr><td>Class, 7 seats</td><td class="n">£210.00</td><td class="n">£104.07</td><td class="n">£105.93</td><td class="n">4.0</td><td class="n">£26.48</td><td>Still acceptable, but the trainer minimum starts to bite.</td><td><span class="tag my">my</span> <span class="tag assume">assume</span></td></tr>
+<tr><td>Class, 5 seats</td><td class="n">£150.00</td><td class="n">£89.25</td><td class="n">£60.75</td><td class="n">4.0</td><td class="n bad">£15.19</td><td>At your £15/hour floor. Below 5 seats you lose money.</td><td><span class="tag my">my</span> <span class="tag assume">assume</span></td></tr>
+<tr class="group"><td colspan="8">Company workshop — £800, trainer 60%, assumed 8 hours</td></tr>
+<tr><td>Workshop</td><td class="n">£800.00</td><td class="n">£480.00</td><td class="n">£320.00</td><td class="n">8.0</td><td class="n good">£40.00</td><td>Best £/hour, but <b>zero sold</b>. Unproven, not a plan yet.</td><td><span class="tag assume">assume</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The monthly picture</h3><p>Fixed costs are about <b>£186.75</b> a month: Skool £6.75 <span class="tag bench">benchmark</span>, software £60 and eight videos at £15 each <span class="tag assume">assumption</span>. At one class a month you make a <b>£11.61 loss</b>; at two classes you make about <b>£161</b>. The business does not break even on memberships at any realistic member count.</p></div>
+<div class="card"><h3>The uncomfortable comparison</h3><p>One VIP at $99 for 45 minutes (including prep) earns more than <b>148 Premium members at $1</b>, and takes less time to serve. The $1 tier is not a smaller version of the business; it is a different, worse business.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>2. Capacity: the promises do not fit in 10 hours a week</h2>
+<p>Available time is <b>43.3 hours a month</b> (10 × 4.33). Here is a conservative delivery estimate. Every line below is an <span class="tag assume">assumption</span> you can challenge, but the total has to land somewhere.</p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Promise</th><th class="n">Hours / month</th><th>Working</th></tr></thead>
+<tbody>
+<tr><td>Weekly cohort</td><td class="n">10.8</td><td>4.33 sessions × (1.5h live + 1h prep)</td></tr>
+<tr><td>Daily build sessions</td><td class="n">15.0</td><td>30 sessions × 30 minutes. If they are an hour, this is 30h and the plan is far worse.</td></tr>
+<tr><td>Cambridge meetup</td><td class="n">6.0</td><td>3h event + 2h travel/setup + 1h admin, once a month</td></tr>
+<tr><td>Content</td><td class="n">14.0</td><td>8 LinkedIn posts × 45 min + 4 videos × 2h</td></tr>
+<tr><td>Admin, DMs, community</td><td class="n">6.0</td><td>Replies, onboarding, member questions</td></tr>
+<tr><td>Sales, partners, ops</td><td class="n">4.0</td><td>Trainer recruitment, venue, follow-up</td></tr>
+<tr><td><b>Subtotal before VIP</b></td><td class="n"><b>55.8</b></td><td><b>Already 12.5 hours over</b></td></tr>
+<tr><td>8 VIP 1-on-1s</td><td class="n">6.0</td><td>8 × 0.75h (30-min call + 15-min notes)</td></tr>
+<tr><td><b>Total with 8 VIPs</b></td><td class="n"><b>61.8</b></td><td><b>143% of your available time; 18.5 hours over</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><b>Where it breaks:</b> at <b>zero VIPs</b>. The daily build session alone consumes 15 hours a month, and the weekly cohort another 10.8. You cannot deliver the current promise set and sell a single VIP without working roughly 60-hour months alongside the contract.</p></div>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Scenario</th><th class="n">Hours / month</th><th class="n">VIPs that fit</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Deliver every promise</td><td class="n">61.8</td><td class="n">0</td><td class="bad">Fails before the first VIP</td></tr>
+<tr><td>Daily sessions cut to 2/week</td><td class="n">49.5</td><td class="n">0</td><td class="bad">Still over by 6.2h</td></tr>
+<tr><td>No daily sessions; cohort twice a month; meetup quarterly</td><td class="n">31.0</td><td class="n">16</td><td class="good">Fits. Cap at 8 for quality and support.</td></tr>
+<tr><td>Previous row + 8 VIPs</td><td class="n">37.0</td><td class="n">8</td><td class="good">6.3h buffer for sales and surprises</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">The recommendation is not “work more”. It is: <b>replace daily live sessions with two live sessions a week plus recordings, run the cohort twice a month, keep the monthly meetup, and cap VIP at eight.</b> That turns a 143% load into about 85% and leaves room for the sales work that actually grows revenue.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>3. Pricing: $1 and $25 are not prices, they are placeholders</h2>
+<p>Skool’s own market data puts the median paid community at <b>$39/month</b>; the AI-specific median is <b>$67/month</b>, with a range of $9–$349. Your tiers sit far below the market — and below the cost of serving them. <span class="tag bench">benchmark</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Community</th><th class="n">Monthly</th><th class="n">Members</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Claude Code Club</td><td class="n">$9</td><td class="n">12,472</td><td>Low price works only at enormous reach.</td></tr>
+<tr><td>AI Profit Boardroom</td><td class="n">$49</td><td class="n">3,300</td><td>Direct comparable for a practical AI audience.</td></tr>
+<tr><td>AI Builders</td><td class="n">$67</td><td class="n">545</td><td>Smaller, higher-price, closer to your size.</td></tr>
+<tr><td>Claude Club</td><td class="n">$97</td><td class="n">526</td><td>A named-tool community at ~4× your proposed VIP.</td></tr>
+<tr><td>AI Pathways</td><td class="n">$99</td><td class="n">406</td><td>Education-led, similar positioning.</td></tr>
+<tr><td>AI SEO Rainmakers</td><td class="n">$349</td><td class="n">448</td><td>Shows the ceiling when the outcome is valuable.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>Recommendation</h3><ul>
+<li><b>Standard: free.</b> Keep it as the top of the funnel and the place to spot trainers.</li>
+<li><b>Premium: $39/month</b> (≈£29.25; £26.10 net). Raise to $49 after 100 paying members if churn stays under 5%.</li>
+<li><b>VIP: $99/month</b> (≈£74.25; £66.60 net) with one 30-minute 1-on-1 a month. Cap at <b>8</b>; sell a waitlist beyond that.</li>
+<li><b>Grandfather</b> the five $1 members and any existing VIPs. Set a public deadline for founding prices and a cap on the founding cohort.</li>
+</ul></div>
+<div class="card"><h3>Why not keep $1?</h3><p>At $1, Skool takes 40% and you keep 45p. Five members bring £2.25 a month. Even 100 Premium members bring £45. The tier attracts low-intent members, creates support work, and anchors the whole community at “almost free”. A $1 tier between free and VIP is a false tier: it cannibalises free and makes VIP look expensive. Either drop it or price it at $29–39.</p></div>
+</div>
+<p><b>Test, don’t guess:</b> run $19 vs $39 for 60 days with the same offer. If $39 converts below 2% of free members, fix the promise and the proof before cutting the price. A low price is not a substitute for a clear outcome.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>4. Funnel: the goal needs 2–3× the members you are currently producing</h2>
+<p>This separates what you actually have from benchmark rates. The LinkedIn number is real; the reach, click and join rates are <span class="tag assume">assumption</span> until you measure them.</p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Step</th><th class="n">Now</th><th class="n">Benchmark</th><th class="n">£500/mo by month 6</th><th class="n">£1,500/mo by month 12</th></tr></thead>
+<tbody>
+<tr><td>LinkedIn followers</td><td class="n">30,000 <span class="tag my">my</span></td><td class="n">—</td><td class="n">30,000</td><td class="n">30,000</td></tr>
+<tr><td>Reach per post</td><td class="n">5% <span class="tag assume">assume</span></td><td class="n">5–10%</td><td class="n">5%</td><td class="n">5%</td></tr>
+<tr><td>Clicks per post</td><td class="n">1% <span class="tag assume">assume</span></td><td class="n">0.5–2%</td><td class="n">1%</td><td class="n">1.5%</td></tr>
+<tr><td>Clicks who join Skool</td><td class="n">15% <span class="tag assume">assume</span></td><td class="n">10–25%</td><td class="n">15%</td><td class="n">20%</td></tr>
+<tr><td>New members a month</td><td class="n">28 <span class="tag assume">assume</span></td><td class="n">—</td><td class="n">28</td><td class="n">45</td></tr>
+<tr><td>Members after the period</td><td class="n">173 in 6 months <span class="tag assume">assume</span></td><td class="n">—</td><td class="n">173</td><td class="n">440</td></tr>
+<tr><td>Free → Premium</td><td class="n">9.1% at $1 <span class="tag my">my</span></td><td class="n">2–5% at $39</td><td class="n">5%</td><td class="n">5–10%</td></tr>
+<tr><td>Free → VIP</td><td class="n">0 <span class="tag my">my</span></td><td class="n">1–2%</td><td class="n">2%</td><td class="n">2–3%</td></tr>
+<tr><td>Paying members</td><td class="n">5 <span class="tag my">my</span></td><td class="n">—</td><td class="n">12</td><td class="n">30</td></tr>
+<tr><td>Membership + class revenue</td><td class="n">£2.25 <span class="tag my">my</span></td><td class="n">—</td><td class="n">£633</td><td class="n">£1,500</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The £500 arithmetic</h3><p>At post-founding prices: one class a month (£173) + eight Premium (£209) + two VIP (£133) = <b>£515</b>. That needs about <b>160–270 members</b> at 3–5% Premium conversion and 1–2% VIP conversion. Your current funnel produces 28 new members a month, which reaches ~173 members in six months. It is possible, but only at the top of the benchmark range.</p></div>
+<div class="card"><h3>The £1,500 arithmetic</h3><p>Two classes (£346) + 22 Premium (£574) + eight VIP (£533) = <b>£1,453</b> — £47 short, so add one workshop or raise the class ticket to £35. That needs about <b>440 members</b> at 5% Premium and 2% VIP, or ~300 members at 10% and 2–3%. The current funnel levels off near 350 members at 8% churn. <b>The 12-month goal is a funnel problem, not a price problem.</b></p></div>
+</div>
+<h3>How many members each tier needs</h3>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Conversion rate</th><th class="n">Members for 8 Premium</th><th class="n">Members for 22 Premium</th><th class="n">Members for 2 VIP</th><th class="n">Members for 8 VIP</th></tr></thead>
+<tbody>
+<tr><td>3% Premium / 1% VIP</td><td class="n">267</td><td class="n">733</td><td class="n">200</td><td class="n">800</td></tr>
+<tr><td>5% Premium / 2% VIP</td><td class="n">160</td><td class="n">440</td><td class="n">100</td><td class="n">400</td></tr>
+<tr><td>10% Premium / 2% VIP</td><td class="n">80</td><td class="n">220</td><td class="n">100</td><td class="n">400</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>What each step needs:</b> to reach 440 members in 12 months at 8% monthly churn, you need about <b>45–50 new members a month</b>, not 28. That is roughly 12 LinkedIn posts at 1.5% click-through and 20% join, plus two classes a month, plus one partner or referral source. YouTube at 750 subscribers is not an acquisition channel yet; treat it as proof, not a tap.</p>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>5. Risks: what could end this, not just slow it</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Risk</th><th>What it looks like</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><b>Contract / IR35 conflict</b></td><td>Your inside-IR35 engagement may have exclusivity, conflict-of-interest or secondary-employment clauses. Running a training business in the same sector can muddy the “part and parcel” and control tests, even if it is outside working hours.</td><td>Read the contract; ask a contract reviewer; keep the business separate (bank, insurance, records, time); do not use client time, kit or contacts. <b>Not legal advice.</b></td></tr>
+<tr><td><b>Tax</b></td><td>Self Assessment, payments on account, MTD for ITSA thresholds, VAT if turnover approaches £90k. Mixed employment and self-employment income complicates the picture.</td><td>Register and keep quarterly records; get an accountant who understands inside-IR35 contractors. <b>Not tax advice.</b></td></tr>
+<tr><td><b>Insurance and safeguarding</b></td><td>Public liability for venues, professional indemnity for advice, employer’s liability if trainers are treated as staff, DBS/safeguarding checks for a sixth-form college.</td><td>Confirm the venue’s cover and certificate requirements; add PI/PL; clarify trainer status; check DBS requirements before the next class.</td></tr>
+<tr><td><b>Key-person dependence</b></td><td>You are the trainer, salesperson, community manager and brand. Illness, a contract crunch or a holiday stops delivery.</td><td>Record sessions; write SOPs; train a backup trainer; build an email list you own; keep a 4-week cash buffer.</td></tr>
+<tr><td><b>Claude / Anthropic name</b></td><td>“Claude exam entry via partners” can imply official affiliation or endorsement. Using the name and logo without permission is a trademark risk.</td><td>Use plain, nominative language (“prep for Claude certification”); no logos; get the partner arrangement in writing; follow Anthropic’s brand guidelines. <b>Not legal advice.</b></td></tr>
+<tr><td><b>Platform and payments</b></td><td>Skool fee changes, Growth Boost’s 30% default commission, refunds, chargebacks, and a community you do not own.</td><td>Turn off Growth Boost unless it is profitable; keep the email list; price with fees in mind; publish a refund policy.</td></tr>
+<tr><td><b>Price grandfathering</b></td><td>$1 members are locked in “for as long as they stay subscribed”. Sell too many and you create a permanent low-margin liability.</td><td>Cap the founding cohort and set a deadline now. Do not sell another $1 membership after the repricing.</td></tr>
+<tr><td><b>Concentration</b></td><td>30,000 LinkedIn followers is an asset, but organic reach is 5–10% and the algorithm can change. YouTube at 750 is not yet a counterweight.</td><td>Measure click-through and join rate weekly; add email, partners and referrals; do not count followers as demand.</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+<h2>6. The next 90 days, ranked by impact on the goal</h2>
+<ol class="plan-list">
+<li><div class="step">1</div><div><h3>Reprice before you add another member</h3><p><b>Week 1.</b> Close the $1 Premium tier to new members. Launch <b>$39 Premium</b> and <b>$99 VIP</b> with a VIP cap of 8. Grandfather the five existing Premium members and any VIPs. Publish the founding deadline.</p><p class="small">Why first: this is the only change that makes £500/mo arithmetically possible. Everything else is optimisation on top of a broken price.</p></div></li>
+<li><div class="step">2</div><div><h3>Cut the promise set to what 10 hours can deliver</h3><p><b>Weeks 1–2.</b> Replace daily live build sessions with two live sessions a week plus recordings. Run the cohort twice a month, keep the monthly Cambridge meetup, and stop promising daily delivery. Publish the new cadence to members.</p><p class="small">Why second: the current promises need 143% of your time. A smaller promise delivered reliably beats a big promise delivered badly.</p></div></li>
+<li><div class="step">3</div><div><h3>Fill two classes a month at £35</h3><p><b>Weeks 2–6.</b> At 11 seats and £35, each class leaves about <b>£204</b>; two classes leave <b>£408</b>, which covers fixed costs and turns a profit. Sell to past attendees first, then LinkedIn. Use a 72-hour paid-in-full rule; if it is not full, run it online or postpone.</p><p class="small">Why third: classes are the only proven revenue line you have. Two a month is the fastest route to break-even.</p></div></li>
+<li><div class="step">4</div><div><h3>Build the LinkedIn → Skool machine to 30+ joins a month</h3><p><b>Weeks 2–12.</b> Post 12 times a month, not 8. Rotate a member’s finished work, a short lesson, and an event invite. Add two lead magnets, DM every new member, and track reach → click → join weekly. Target <b>200 members by day 90</b>.</p><p class="small">Why fourth: the 12-month goal needs 45–50 new members a month. This is the only scalable acquisition channel you have.</p></div></li>
+<li><div class="step">5</div><div><h3>Sell two VIPs and two company workshops</h3><p><b>Weeks 4–12.</b> VIP at $99 is £66.60 for 45 minutes; a workshop at £800 is £320 for 6–8 hours. Ask every class attendee: “Would your team find this useful?” Use the VIP waitlist to create scarcity, not a discount.</p><p class="small">Why fifth: these are the highest £/hour lines. They fund the hours and prove the B2B path before you add cities.</p></div></li>
+</ol>
+<div class="grid2">
+<div class="card"><h3>90-day scorecard</h3><ul>
+<li>200 Skool members (up from 55).</li>
+<li>10 paying members: 8 Premium + 2 VIP.</li>
+<li>2 classes a month at £35, both filled.</li>
+<li>2 workshops sold or in proposal.</li>
+<li>Run-rate £500/mo by day 90, on track for month 6.</li>
+</ul></div>
+<div class="card"><h3>Do these before taking more money</h3><ul>
+<li>Contract review for outside-work conflicts.</li>
+<li>Public liability / professional indemnity quote.</li>
+<li>Written confirmation of the Claude/Anthropic partner claim.</li>
+<li>Accountant conversation on Self Assessment and VAT.</li>
+<li>Confirm the true room + insurance + ads cost per class.</li>
+</ul><p class="small">These are gating checks, not growth actions. A contract or insurance problem can end the business faster than a bad funnel.</p></div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>What would change my mind</h2>
+<ul>
+<li><b>If VIP demand is already above 8</b> at $25, the constraint is delivery, not price. Raise the price and keep the cap.</li>
+<li><b>If the $1 tier converts at 20%+ and those members upgrade to VIP</b>, it may be a legitimate tripwire. Measure upgrade rate, not sign-ups.</li>
+<li><b>If classes reliably fill 15+ seats</b>, the class line is stronger than this model shows; raise the ticket and add a second city only after two sold-out months.</li>
+<li><b>If the true room + insurance + ads cost is £60–£100</b>, the class margin falls by £40–£80 a session. Verify it before scaling.</li>
+<li><b>If you can protect 15 hours a week</b>, the full promise set becomes closer to feasible — but the price still has to change.</li>
+</ul>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sources and method</h2>
+<ul class="source-list small">
+<li><b>Skool pricing:</b> Hobby $9/month with 10% + $0.30 per payment; Pro $99/month with 2.9% + $0.30 (3.9% above $899). No separate Stripe fee. Checked December 2026. <a href="https://www.skool.com/pricing">skool.com/pricing</a> and <a href="https://revenuegeeks.com/software/skool/pricing">RevenueGeeks’ fee breakdown</a>.</li>
+<li><b>Skool market prices:</b> median $39/month across 868 Trending Discovery listings with a monthly price (September 2026), from <a href="https://revenuegeeks.com/software/skool/pricing">RevenueGeeks</a>.</li>
+<li><b>AI community prices:</b> median $67/month across 27 tracked communities, range $9–$349, from the <a href="https://aifunnelinsider.com/skool-community-price-index/">AI Funnel Insider price index</a> (verified June–December 2026).</li>
+<li><b>Skool fee mechanics and Growth Boost:</b> <a href="https://kevinwelter.com/en/blog/skool-kosten">Kevin Welter’s October 2026 breakdown</a>, including the 30% default Growth Boost commission.</li>
+<li><b>Exchange rate:</b> $1 = £0.75 throughout. That is an estimate, not a live rate. <span class="tag assume">assumption</span></li>
+<li><b>Funnel and capacity rates:</b> my estimates, chosen to be conservative. They are not measured from your account. Replace them with real numbers in the calculator as soon as you have them. <span class="tag assume">assumption</span></li>
+</ul>
+<p class="mute">This is a business analysis, not legal, tax, insurance or investment advice. Verify the contract, tax position, insurance and trademark use with a qualified professional before acting.</p>
+</div></section>
+
+<section class="band" id="feedback" style="background:var(--vp)">
+<div class="in">
+<h2>Feedback on version 1</h2>
+<p>Correct a number, challenge an assumption, or say what to change next. The copy button puts it in a format you can paste straight back into the chat.</p>
+<div class="feedback">
+<label for="fb-numbers">Numbers or claims that don't add up</label>
+<textarea id="fb-numbers" rows="4" placeholder="e.g. Room is actually £45 a session, not £18.75. The class had 11 paid, 3 no-shows."></textarea>
+<label for="fb-missing">What's missing or wrong</label>
+<textarea id="fb-missing" rows="4" placeholder="e.g. I already have 2 VIPs. Insurance is £400 a year. The sixth-form college needs a DBS check."></textarea>
+<label for="fb-next">What I want changed next</label>
+<textarea id="fb-next" rows="4" placeholder="e.g. Rebuild the 12-month funnel around two classes a month and a £35 ticket."></textarea>
+<div class="fb-row">
+<button id="fb-copy" type="button">📋 Copy feedback</button>
+<button id="fb-clear" type="button">Clear</button>
+<span id="fb-status" class="mute" role="status" aria-live="polite"></span>
+</div>
+<p class="small mute">Saved in this browser only. Nothing is sent until you paste it into the chat.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="band soft"><div class="in pager"><a href="calculator.html">← Open the updated calculator</a><a href="index.html">Back to the canvas →</a></div></footer>
+<script>
+(() => {
+  const ids = ['fb-numbers', 'fb-missing', 'fb-next'];
+  const key = 'dp-review-feedback-v1';
+  const fields = ids.map(id => document.getElementById(id));
+  const status = text => { document.getElementById('fb-status').textContent = text; };
+  const save = () => {
+    try {
+      const data = {};
+      ids.forEach((id, i) => data[id] = fields[i].value);
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch (e) {}
+  };
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || '{}');
+    ids.forEach((id, i) => { if (typeof data[id] === 'string') fields[i].value = data[id]; });
+  } catch (e) {}
+  fields.forEach(field => field.addEventListener('input', save));
+  const build = () => {
+    const [numbers, missing, next] = fields.map(field => field.value.trim());
+    return [
+      'Feedback on the Delivery Pilot review',
+      'Version: Version 1 — original review',
+      'Page: ' + location.href,
+      'Copied: ' + new Date().toLocaleString('en-GB'),
+      '',
+      '1. Numbers or claims that don\'t add up:',
+      numbers || '(none)',
+      '',
+      '2. What\'s missing or wrong:',
+      missing || '(none)',
+      '',
+      '3. What I want changed next:',
+      next || '(none)'
+    ].join('\n');
+  };
+  const copied = () => { status('Copied. Paste it into the chat.'); setTimeout(() => status(''), 4000); };
+  document.getElementById('fb-copy').addEventListener('click', async () => {
+    const text = build();
+    try {
+      await navigator.clipboard.writeText(text);
+      copied();
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        copied();
+      } catch (e2) {
+        status('Copy blocked. Select the text and copy it manually.');
+      }
+      area.remove();
+    }
+  });
+  document.getElementById('fb-clear').addEventListener('click', () => {
+    if (!confirm('Clear all feedback?')) return;
+    fields.forEach(field => field.value = '');
+    save();
+    status('Cleared.');
+    setTimeout(() => status(''), 2000);
+  });
+})();
+</script>
+</body>
+</html>

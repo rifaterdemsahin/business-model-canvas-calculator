@@ -22,9 +22,11 @@
   // Compare without index.html or .html, so either URL style marks the current page.
   const clean = u => new URL(u, location.href).pathname.replace(/(index)?\.html$/, '');
   const here = clean(location.href);
+  // Keep “Review” current on the hub and on versioned review pages.
+  const isCurrent = (path, current) => path === current || (path.endsWith('/review') && /\/review-v\d+$/.test(current));
   const link = (path, label) => {
     const url = new URL(path, root).href;
-    return `<a href="${url}"${clean(url) === here ? ' aria-current="page"' : ''}>${label}</a>`;
+    return `<a href="${url}"${isCurrent(clean(url), here) ? ' aria-current="page"' : ''}>${label}</a>`;
   };
   const group = (label, items) => {
     const links = items.map(([slug, text]) => link(`concepts/${slug}.html`, text)).join('');

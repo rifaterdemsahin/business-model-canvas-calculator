@@ -4,7 +4,9 @@ A live business model canvas for Delivery Pilot, with a page explaining each ide
 
 - [Home: what it does and how to use it](https://rifaterdemsahin.github.io/business-model-canvas-calculator/)
 - [Open the calculator](https://rifaterdemsahin.github.io/business-model-canvas-calculator/calculator.html)
-- [A sceptical review of Delivery Pilot](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review.html)
+- [Review hub: all versions](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review.html)
+- [Version 2: the Delivery Pilot network (current)](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v2.html)
+- [Version 1: the original review](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v1.html)
 
 ## The canvas
 
@@ -20,7 +22,9 @@ A live business model canvas for Delivery Pilot, with a page explaining each ide
 
 ## The numbers
 
-- [A sceptical review of the prices, hours and funnel](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review.html)
+- [Review hub: versions and what changed](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review.html)
+- [Version 2: pilots, YouTube and the $1 qualification tier](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v2.html)
+- [Version 1: the original owner-delivered review](https://rifaterdemsahin.github.io/business-model-canvas-calculator/review-v1.html)
 - [How a session splits](https://rifaterdemsahin.github.io/business-model-canvas-calculator/concepts/session-split.html)
 - [Break-even](https://rifaterdemsahin.github.io/business-model-canvas-calculator/concepts/break-even.html)
 - [Reaching a profit goal](https://rifaterdemsahin.github.io/business-model-canvas-calculator/concepts/profit-goal.html)
@@ -30,9 +34,12 @@ A live business model canvas for Delivery Pilot, with a page explaining each ide
 
 - [`index.html`](index.html): the home page
 - [`calculator.html`](calculator.html): the calculator, with Premium/VIP tiers, a founding/future price toggle and an effective hourly rate
-- [`review.html`](review.html): the sceptical review, unit economics, capacity, pricing and 90-day plan
+- [`review.html`](review.html): the review hub, version history and feedback
+- [`review-v1.html`](review-v1.html): the original review — owner-delivered, LinkedIn-first, against the $1 tier
+- [`review-v2.html`](review-v2.html): the current review — pilot network, YouTube-first, $1 as a qualification tier
 - [`concepts/`](concepts): one page for each canvas block and each calculation
 - [`assets/menu.js`](assets/menu.js): the shared top menu. Add a page here and it appears everywhere
+- [`assets/feedback.js`](assets/feedback.js): the shared feedback box used by the review pages
 - [`assets/menu.css`](assets/menu.css) and [`assets/site.css`](assets/site.css): menu and page styles
 
 There is no build step. A push to `main` deploys the site to GitHub Pages through [`static.yml`](.github/workflows/static.yml).
