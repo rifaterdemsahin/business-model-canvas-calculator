@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version 5: community first, network second | Delivery Pilot review</title>
+<meta name="description" content="Version 5 of the Delivery Pilot review: staged timelines, a global Skool community validated in Cambridge, a 10-module curriculum, a franchise-like pilot network, the YouTube flywheel, activity tracker and video sub-calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/menu.css">
+<style>
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
+  .tag.my{background:var(--ka);color:var(--ink)}
+  .tag.bench{background:var(--ch);color:var(--ink)}
+  .tag.assume{background:var(--kp);color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;font-size:15px}
+  .verdict{border:3px solid var(--ink);border-radius:8px;padding:6px 20px;margin:18px 0;background:var(--bg)}
+  .verdict p{font-size:19px;max-width:none;margin:14px 0}
+  .verdict b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:22px;letter-spacing:-.01em}
+  .callout{border-left:6px solid var(--hot);padding:4px 0 4px 18px;margin:20px 0;max-width:none}
+  .callout p{max-width:none}
+  .constraint{border:2px solid var(--ink);border-radius:8px;padding:12px 16px;background:var(--bg);margin:16px 0}
+  .constraint p{margin:0;max-width:none;font-size:15px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 42px;margin:22px 0}
+  .card{background:var(--soft);border-radius:8px;padding:16px 18px}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:20px 0}
+  .kpi{padding:14px;border-radius:8px;background:var(--soft)}
+  .kpi .num{font-size:34px;display:block}
+  .bad{color:#b3122b;font-weight:700}.good{color:#0c6b3c;font-weight:700}
+  .report-table th,.report-table td{padding:9px 12px 9px 0;font-size:15px}
+  .report-table td:first-child{min-width:170px}
+  .report-table tr.group td{font-weight:700;background:var(--soft);border-top:2px solid var(--ink)}
+  .plan-list{list-style:none;padding:0;margin:0}
+  .plan-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:18px 0;margin:0}
+  .plan-list .step{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:42px;font-weight:800;line-height:1;color:var(--hot)}
+  .plan-list h3{margin-bottom:4px}.plan-list p{margin-bottom:6px}
+  .source-list li{margin-bottom:10px}
+  .warnbox{border:2px solid var(--hot);border-radius:8px;padding:14px 18px;background:var(--tint);margin:18px 0}
+  .warnbox p:last-child{margin-bottom:0}
+  .small{font-size:14px}
+  .bmc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+  .bmc-card{padding:14px;border-radius:6px;color:var(--ink)}
+  .bmc-card h3{margin:0 0 8px;font-size:18px}
+  .bmc-card p{font-size:14px;line-height:1.42;margin:0 0 7px;max-width:none}
+  .bmc-card p:last-child{margin-bottom:0}
+  .bmc-card b{font-weight:700}
+  .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+  .stage{border:2px solid var(--ink);border-radius:6px;padding:12px;background:var(--bg)}
+  .stage .when{font-size:13px;font-weight:700;color:var(--hot)}
+  .stage h3{font-size:16px;margin:4px 0 6px}
+  .stage p{font-size:13px;line-height:1.35;margin:0 0 6px;max-width:none}
+  .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0}
+  .flow div{padding:10px;border-radius:6px;background:var(--soft);font-size:13px;line-height:1.35}
+  .flow b{display:block;margin-bottom:4px}
+  .calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+  .calc label{display:grid;gap:4px;font-size:14px;font-weight:600;margin-bottom:10px}
+  .calc input{height:42px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+  .calc .out{background:var(--soft);padding:14px;border-radius:6px}
+  .calc .out p{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:14px}
+  .calc .out b{font-size:17px}
+  .tracker{width:100%;border-collapse:collapse;font-size:14px}
+  .tracker th,.tracker td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:middle}
+  .tracker th{text-align:left;font-size:13px}
+  .tracker input{width:100%;height:38px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+  .tracker input[type=number]{max-width:90px}
+  .tracker .t-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .tracker .t-actions button{min-height:42px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .tracker .t-actions button#t-copy{background:var(--ink);color:var(--bg)}
+  .split-table td,.split-table th{font-size:14px}
+  @media(max-width:1000px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:900px){.bmc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:820px){.grid2,.calc{grid-template-columns:minmax(0,1fr)}.plan-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}.plan-list .step{font-size:32px}}
+  @media(max-width:620px){.bmc-grid,.stages,.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<script src="assets/menu.js"></script>
+<main style="--key:var(--ka)">
+<header class="band" style="background:var(--ka)">
+<div class="in">
+<p class="mute"><a href="index.html">Business model canvas</a> / <a href="review.html">Sceptical review</a> / Version 5</p>
+<p style="margin:0 0 8px"><span class="vbadge">Version 5</span> <span class="mute">12 Dec 2026 · current</span></p>
+<h1>Community first, network second</h1>
+<p class="lead">The v3 model, revised with the v4 notes: a <b>global Skool community</b> validated in a Cambridge sixth-form college, a <b>10-module curriculum</b>, a <b>franchise-like pilot network</b>, and a <b>YouTube flywheel</b>. The first job is still learning. Income is secondary.</p>
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+<a class="btn" href="review-v4.html">Open the v4 workspace (v3)</a>
+<a class="btn" href="review-v3.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Read version 3</a>
+<a class="btn" href="calculator.html" style="background:transparent;color:var(--ink);border:1px solid var(--ink)">Open the calculator</a>
+</div>
+<nav class="version-nav" aria-label="Review versions">
+<a href="review.html">All versions</a>
+<a href="review-v1.html">Version 1</a>
+<a href="review-v2.html">Version 2</a>
+<a href="review-v3.html">Version 3</a>
+<a href="review-v4.html">Version 4 (workspace)</a>
+<a href="review-v5.html" aria-current="page">Version 5 (current)</a>
+</nav>
+<div class="legend">
+<span><span class="tag my">my number</span> you gave it</span>
+<span><span class="tag bench">benchmark</span> external data</span>
+<span><span class="tag assume">assumption</span> my estimate</span>
+</div>
+<div class="constraint" style="margin-top:18px">
+<p><b>Operating constraints:</b> this is a <b>side gig</b> alongside a <b>£525 inside-IR35 contract</b> (I have read that as a day rate; correct it if it is not). About <b>10 hours a week</b> for Delivery Pilot. Family of three, including cooking, cleaning and the dishwasher. Once a week I travel to <b>Reading on Wednesday night</b> and am there Thursday, returning to Cambridge. The 5.8-hour buffer is not spare capacity; it is life. <span class="tag assume">assumption</span></p>
+</div>
+<p class="small" style="margin-top:12px">Dates and iteration lengths are estimates. The validation timeline depends on how well YouTube and the flywheel work, and on how many iterations you get. All estimates are labelled.</p>
+</div>
+</header>
+
+<section class="band soft"><div class="in">
+<h2>Changelog: what the v4 notes changed</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Note in v4</th><th>Change in v5</th></tr></thead>
+<tbody>
+<tr><td>Create stages and timelines</td><td>Added a five-stage timeline from now to 2028, with dates marked as assumptions.</td></tr>
+<tr><td>Global Skool community; Cambridge sixth-form validation</td><td>Customer segments are now global online plus a Cambridge validation beachhead. Oxford, London and Reading are not expansion targets yet.</td></tr>
+<tr><td>10 module sections</td><td>The first paid session showed the need for a 10-module curriculum. Added a draft module map and made module completion a validation metric.</td></tr>
+<tr><td>Previous step to forward deployed engineers; continuous delivery</td><td>Delivery Pilot is positioned as the step before FDE, focused on continuous delivery rather than one-off training.</td></tr>
+<tr><td>Pilots raise pilots; networking and skills first</td><td>Added the franchise-like pilot network, value recognition mentors (VRMs), and a 40/60 → 80/20 split ladder.</td></tr>
+<tr><td>$1 is a paid filter, not a revenue tier</td><td>Reframed $1 as a paid validation cohort. The upgrade is a journey metric, not the goal.</td></tr>
+<tr><td>Activity tracker; bot creation</td><td>Added an editable activity tracker, with bot/automation work as an activity.</td></tr>
+<tr><td>HyperFrames sub-calculator</td><td>Added a live video-production calculator and a production spec.</td></tr>
+<tr><td>IR35, family, Reading travel, tool costs</td><td>Added the operating constraints, the Reading week, the family buffer and the actual AI/infra subscriptions.</td></tr>
+<tr><td>Validation is iterative; survivorship bias</td><td>Replaced fixed 90-day gates with iteration-based targets. Added a bias check and an iteration log.</td></tr>
+<tr><td>First 3 believers; only 1 offered</td><td>Pilot targets are now 1 active from the first 3, 3 by iteration 2, 10 later. Not 5 active immediately.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><b>Trade-offs flagged:</b> v2's flat 30% membership share is replaced by a graduated <b>40/60 → 60/40 → 80/20</b> pilot split. That lowers founder margin but gives pilots ownership and audience incentive. v3's fixed 90-day scorecard is replaced by <b>iteration-based validation</b>; that is less predictable but more honest. The global community replaces the four-city plan; local validation stays in Cambridge.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Verdict in three lines</h2>
+<div class="verdict">
+<p><b>1.</b> You are in <b>Customer Discovery, moving into early Validation</b>: one paid Cambridge session with 11 seats, 5 people paying $1, 6,676 YouTube views, and <b>one of the first three believers</b> offering to become a pilot. The 10-module curriculum is the next build, not another city.</p>
+<p><b>2.</b> The model is a <b>global Skool community with a Cambridge validation beachhead</b>. Pilots are the experts; you promote the role. Pilots raise pilots, VRMs are selected from pilots who do the assignments, and the split moves from 40/60 to 80/20. Networking and skills come first; income is secondary.</p>
+<p><b>3.</b> The <b>YouTube flywheel</b> — reverse response marketing, HyperFrames, Skool feedback — is the scalable audience engine, but it is news-cycle dependent and bandwidth-limited. Validation is <b>iteration-based, not calendar-based</b>; the 400–600 member range is a later target that depends on how many iterations actually work.</p>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>1. Stages and timelines</h2>
+<p>Dates are estimates <span class="tag assume">assumption</span>. The sequence is the point: build the curriculum, validate paid sessions, then let pilots and VRMs take delivery. The timeline moves with the YouTube flywheel, not the calendar.</p>
+<div class="stages">
+<div class="stage"><p class="when">Now — Dec 2026</p><h3>Discovery</h3><p>First paid session done (11 seats). 5 × $1. 1 of 3 believers offered to pilot. 6,676 YouTube views. 10 modules identified.</p><p><b>Output:</b> the 10-module build.</p></div>
+<div class="stage"><p class="when">Iteration 1 — Jan–Mar 2027</p><h3>Build and test</h3><p>Build the 10 modules. Run 2 paid sessions. 20 assignments/interviews. 3 pilot conversations, 1 active. First VRM candidate. YouTube series test.</p><p><b>Output:</b> a repeatable session and a pilot.</p></div>
+<div class="stage"><p class="when">Iteration 2 — Apr–Jun 2027</p><h3>Validate</h3><p>4 sessions. 3 pilots, 1 VRM. 1 workshop. 100–150 members. 400 average views and 2% view → join.</p><p><b>Output:</b> evidence that the flywheel can produce demand.</p></div>
+<div class="stage"><p class="when">Iteration 3 — Jul–Dec 2027</p><h3>Network</h3><p>10 pilots. 2 classes a month. 2 workshops a month. 400–600 member range, if the iterations support it.</p><p><b>Output:</b> a pilot-led delivery network.</p></div>
+<div class="stage"><p class="when">2028+</p><h3>Franchise</h3><p>Pilots sell to enterprises and bootcamps. VRMs lead. The founder promotes the role, the curriculum and the brand.</p><p><b>Output:</b> a company-building option.</p></div>
+</div>
+<p class="small">The 400–600 member range is not a 12-month promise. It is the later target if the YouTube flywheel and the pilot network produce the iterations. See the iteration scorecard.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>2. The model: a franchise-like pilot network</h2>
+<div class="grid2">
+<div class="card"><h3>What you are building</h3><p>A <b>global Skool community</b> where learners become <b>Delivery Pilots</b>: the step before a forward deployed engineer, focused on <b>continuous delivery</b>. You promote the role, the 10 modules and the brand. Pilots are the experts. Pilots raise pilots. VRMs are selected from pilots who complete the assignments.</p></div>
+<div class="card"><h3>What comes first</h3><p><b>Networking and skills first; income secondary.</b> The $1 tier is a paid filter to separate the free audience from the validation cohort. The pilot share is a way to build ownership and audience, not a promise of income. The founder still has the £525 inside-IR35 contract and the family load.</p></div>
+</div>
+<h3>The pilot split ladder</h3>
+<div class="scroll">
+<table class="report-table split-table">
+<thead><tr><th>Stage</th><th class="n">Pilot</th><th class="n">Founder</th><th>Who does what</th><th>Audience profit</th></tr></thead>
+<tbody>
+<tr><td><b>1. Small version</b></td><td class="n">40%</td><td class="n">60%</td><td>Pilot delivers; founder markets and fills the room</td><td>Pilot gets the agreed share of members/classes they bring</td></tr>
+<tr><td><b>2. Pilot markets and delivers</b></td><td class="n">60%</td><td class="n">40%</td><td>Pilot brings the audience and delivers; founder provides brand, modules, QA</td><td>Recurring share on their audience</td></tr>
+<tr><td><b>3. Pilot owns the relationship</b></td><td class="n">80%</td><td class="n">20%</td><td>Pilot owns the audience, delivery and local network; founder provides the system</td><td>Pilot keeps the major share; founder earns on the network</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">The split is negotiated, not fixed. Start at 40/60 with the first pilot; move up as they take on audience, delivery and mentoring. The percentages are an <span class="tag assume">assumption</span> and should be written into the pilot agreement.</p>
+<div class="grid2">
+<div class="card"><h3>What the split means for a class</h3><p>At £35 × 11 seats, after 7% fees and the $25 room, the pool is £339.30. At <b>40/60</b>, the pilot gets £135.72 and the founder £203.58. At <b>80/20</b>, the pilot gets £271.44 and the founder £67.86. The founder trades margin for audience and delivery; the network has to bring volume.</p></div>
+<div class="card"><h3>What it means for a membership</h3><p>A $39 Premium leaves £26.10 after Skool. At <b>40/60</b>, the pilot gets £10.44 and the founder £15.66. At <b>80/20</b>, the pilot gets £20.88 and the founder £5.22. That is why the founder's income is secondary and the community/network is the asset.</p></div>
+</div>
+<div class="warnbox"><p><b>The $1 is a filter, not the business.</b> At $1, Skool keeps 40% and you keep 45p. Five payers bring £2.25. The value is that they have paid, so they are a validation cohort you can vet into the 10 modules, a paid session, a pilot application and, for some, a VRM role. Measure the journey, not the $1 revenue.</p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>3. The member and pilot journey</h2>
+<p>The $1 → $39 upgrade is not one conversion. It is a journey with expectations at each step. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Step</th><th>What the member does</th><th>What we expect</th><th>Evidence / exit</th></tr></thead>
+<tbody>
+<tr><td><b>1. $1 Starter</b><br><span class="small">Day 0</span></td><td>Pays $1, joins Skool, watches one build</td><td>Show up; complete a profile; one small action</td><td>Payment; first login</td></tr>
+<tr><td><b>2. 10 modules</b><br><span class="small">Weeks 1–10</span></td><td>Completes the 10 module sections and assignments</td><td>One assignment per module; ask for help; share a win</td><td>Assignments; module completion</td></tr>
+<tr><td><b>3. Paid session</b><br><span class="small">Week 8–12</span></td><td>Attends or helps deliver a Cambridge session</td><td>Paid seat; feedback; one referral</td><td>Attendance; feedback</td></tr>
+<tr><td><b>4. Pilot application</b><br><span class="small">After module 5 + one assignment</span></td><td>Applies to become a pilot; first 3 believers</td><td>Complete a build; have a conversation; shadow a session</td><td>1 of 3 offered so far</td></tr>
+<tr><td><b>5. VRM selection</b><br><span class="small">After 10 modules + delivery</span></td><td>Becomes a Value Recognition Mentor; takes VIP 1-on-1s</td><td>Deliver with feedback; complete the assignments; values fit</td><td>QA and member feedback</td></tr>
+<tr><td><b>6. Continuous delivery</b><br><span class="small">Ongoing</span></td><td>Delivers, raises other pilots, builds the local/online network</td><td>Keep the flywheel going; share the audience</td><td>Pilot satisfaction; retention</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The 10 modules (draft)</h3><ol class="small">
+<li>AI landscape and the Delivery Pilot role</li>
+<li>Prompting, context and judgement</li>
+<li>Claude and Chrome workflows</li>
+<li>Building a small agent</li>
+<li>Data, retrieval and RAG</li>
+<li>Automation and no-code</li>
+<li>Evaluation and quality</li>
+<li>Security, privacy and risk</li>
+<li>Delivery, handover and support</li>
+<li>Capstone: deliver for a real user</li>
+</ol><p class="small">Draft, to be validated with the first cohort. <span class="tag assume">assumption</span></p></div>
+<div class="card"><h3>Expectations to publish</h3><ul class="small">
+<li><b>$1:</b> a paid signal, not a full course. It filters the free audience.</li>
+<li><b>10 modules:</b> one assignment per module; no passive completion.</li>
+<li><b>Pilot:</b> a completed build, a conversation and a shadowed session.</li>
+<li><b>VRM:</b> 10 modules, delivery evidence and member feedback.</li>
+<li><b>Income:</b> secondary; the first promise is skills and network.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>4. The whole business model canvas</h2>
+<p>All nine blocks, updated for the global-plus-Cambridge model, the 10 modules and the pilot network. <span class="tag my">my number</span> <span class="tag assume">assumption</span></p>
+<div class="bmc-grid">
+<div class="bmc-card" style="background:var(--cs)"><h3>👥 Customer segments</h3>
+<p><b>Now:</b> a <b>global Skool community</b>; career switchers and AI-curious professionals; aspiring Delivery Pilots; small companies later.</p>
+<p><b>Validation beachhead:</b> Cambridge sixth-form college; not Oxford, London or Reading yet. Reading is the IR35 travel week.</p>
+<p><b>Test:</b> who completes the 10 modules, pays, repeats and refers.</p></div>
+<div class="bmc-card" style="background:var(--vp)"><h3>💎 Value propositions</h3>
+<p><b>Learners:</b> the step before a forward deployed engineer; learn by delivering continuously, not by watching.</p>
+<p><b>Pilots:</b> build a network, raise your skills and earn a share; pilots raise pilots.</p>
+<p><b>Companies:</b> meaningful workshops on their own work, not a generic AI talk.</p></div>
+<div class="bmc-card" style="background:var(--ch)"><h3>📣 Channels</h3>
+<p><b>LinkedIn:</b> 30,000 connections, capped. Grow followers with content and bots/automation.</p>
+<p><b>YouTube:</b> the flywheel; reverse response marketing plus HyperFrames. News-cycle dependent; bandwidth-limited.</p>
+<p><b>Skool + Cambridge:</b> the community and the validation room.</p></div>
+<div class="bmc-card" style="background:var(--cr)"><h3>❤️ Customer relationships</h3>
+<p><b>Now:</b> pilots raise pilots; VRMs are selected from pilots who do the assignments; networking and skills first.</p>
+<p><b>Journey:</b> $1 filter → 10 modules → paid session → pilot → VRM → continuous delivery.</p>
+<p><b>Metric:</b> assignments, activation, 30-day retention, VRM selection.</p></div>
+<div class="bmc-card" style="background:var(--re)"><h3>💰 Revenue streams</h3>
+<p><b>Now:</b> $1 filter (5 = £2.25 net); classes (£30–35, 11 seats); workshops 0.</p>
+<p><b>Later:</b> pilot-sourced memberships and classes, 40/60 → 80/20; enterprise workshops; partner referrals.</p>
+<p><b>Constraint:</b> side gig; income secondary.</p></div>
+<div class="bmc-card" style="background:var(--kr)"><h3>🧰 Key resources</h3>
+<p><b>Founder:</b> 10 hours a week, inside-IR35 contract, family of three, Reading Wednesday night/Thursday.</p>
+<p><b>Assets:</b> brand, 10 modules, HyperFrames, bots, Claude in Chrome, Skool, Cambridge room, pilots and VRMs.</p></div>
+<div class="bmc-card" style="background:var(--ka)"><h3>⚡ Key activities</h3>
+<p>Interviews and assignments; build the 10 modules; YouTube long + Shorts; HyperFrames production; reverse response marketing; bot/automation; community; paid sessions; pilot/VRM recruiting; activity tracking.</p></div>
+<div class="bmc-card" style="background:var(--kp)"><h3>🤝 Key partners</h3>
+<p>Cambridge sixth-form college; Skool; HyperFrames; external AI companies such as Baris where we forward and network our audience; pilots and VRMs.</p>
+<p><b>Not:</b> a formal Claude/Anthropic partnership. Use plain, honest naming.</p></div>
+<div class="bmc-card" style="background:var(--co)"><h3>💸 Cost structure</h3>
+<p>Skool £6.75; Gemini £20; Claude £20; DeepSeek £20; Railway £20; Fly.io £20; video/HyperFrames £0–£120; room $25 per event; pilot/trainer share 40–80%; plus your time.</p>
+<p><b>Scale:</b> room per event; more trainers means more events, not a bigger fixed venue.</p></div>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>5. Your time, including delivery</h2>
+<p>The 10-hour week is a ceiling, not a target. The 5.8-hour buffer is family load; the Reading week is unavailable. This table uses <b>36 hours of work</b> and leaves the rest as life. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Activity</th><th class="n">Your hours / month</th><th class="n">Pilot / VRM hours</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Public class</td><td class="n">3.0</td><td class="n">10.0</td><td>2 classes × (1h admin + 1h record/upload); pilot 4h delivery + 1h marketing. Recordings train other trainers.</td></tr>
+<tr><td>VIP 1-on-1s</td><td class="n">1.5</td><td class="n">1.5</td><td>First two by founder; then delegated to VRMs at 0.75h each.</td></tr>
+<tr><td>Community cohort</td><td class="n">5.5</td><td class="n">0</td><td>2 sessions × 2.5h + 0.5h recording/upload in Skool.</td></tr>
+<tr><td>YouTube long</td><td class="n">8.7</td><td class="n">0</td><td>1 a week × 2h with HyperFrames/editor; reverse response marketing.</td></tr>
+<tr><td>Shorts</td><td class="n">4.3</td><td class="n">0</td><td>2 a week × 0.5h, cut from the long video.</td></tr>
+<tr><td>Assignments and interviews</td><td class="n">4.0</td><td class="n">0</td><td>8 × 30 minutes; Claude in Chrome updates.</td></tr>
+<tr><td>Pilot / VRM management</td><td class="n">3.0</td><td class="n">0</td><td>First pilot, first 3 believers, VRM selection.</td></tr>
+<tr><td>Bot / automation</td><td class="n">2.0</td><td class="n">0</td><td>LinkedIn follower growth and outreach; assistive, not spam.</td></tr>
+<tr><td>Admin and email</td><td class="n">2.0</td><td class="n">0</td><td>Billing, questions, operations.</td></tr>
+<tr><td>Sales and partners</td><td class="n">2.0</td><td class="n">0</td><td>Workshops, enterprise pilots, external partners.</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>36.0</b></td><td class="n"><b>11.5</b></td><td><b>7.3h left, including the 5.8h family buffer</b></td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>Delivery time per unit</h3><ul class="small">
+<li><b>Public class:</b> 4h pilot delivery + 1h marketing; founder 2h admin/record.</li>
+<li><b>VIP:</b> 0.75h founder, then 0.75h VRM.</li>
+<li><b>Community cohort:</b> 2.5h founder + 0.5h recording.</li>
+<li><b>Workshop:</b> 8h pilot delivery; 1h founder admin.</li>
+</ul></div>
+<div class="card"><h3>What the time really costs</h3><p>At £525/day, 36 hours a month is about <b>£2,200–£2,500 of opportunity cost</b> (assuming a 7.5–8.5-hour day; correct the day rate if needed). The business does not pay that yet. It is an investment in the role, the network and the learning, not a second income. <span class="tag assume">assumption</span></p></div>
+</div>
+<p><b>Current effective rate:</b> at two £35 classes, 11 seats and a 40/60 pilot split, the founder's class share is about £407; with 5 × $1 (£2.25) and ~£207–£227 fixed cash, profit is about £182–£202, or £5.10–£5.60/h at 36 hours. At one class it is close to zero. This is the side-gig stage. <span class="tag assume">assumption</span></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>6. Activity tracker</h2>
+<p>Use this as the weekly operating sheet. Targets are estimates; type your actuals and notes. It saves in this browser. Bot creation is an activity. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="tracker" id="tracker">
+<thead><tr><th>Activity</th><th>Target / week</th><th>This week</th><th>Notes</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="t-actions">
+<button id="t-copy" type="button">Copy tracker as TSV</button>
+<button id="t-reset" type="button">Reset actuals</button>
+<span id="t-status" class="mute" role="status" aria-live="polite"></span>
+</div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>7. Customer development: iterations, not a calendar</h2>
+<p>The business is in <b>Customer Discovery</b>, moving into early Validation. The timeline depends on how many iterations the YouTube flywheel gives you, not a fixed 90-day gate. There is also <b>survivorship bias</b>: you see the videos and members that worked, not the attempts that did not. Log the attempts. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Stage</th><th>Dates (estimate)</th><th>Question</th><th>Where you are</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><b>Customer Discovery</b></td><td>Now — Mar 2027</td><td>Is this a real problem, for a real segment, with a promise they understand?</td><td class="good">Now</td><td>First paid session; 5 × $1; 10 modules identified</td></tr>
+<tr><td><b>Customer Validation</b></td><td>Apr — Dec 2027</td><td>Will they pay repeatedly, and can pilots repeat the sale?</td><td>Early</td><td>1 of 3 believers offered to pilot; no repeat session yet</td></tr>
+<tr><td><b>Customer Creation</b></td><td>2028</td><td>Can pilots create demand at scale?</td><td>Later</td><td>Pilots sell to enterprises and bootcamps; founder promotes</td></tr>
+<tr><td><b>Company Building</b></td><td>2028+</td><td>Can it run without you in the room?</td><td>Later</td><td>VRMs, pilot network, franchise-like system</td></tr>
+</tbody>
+</table>
+</div>
+<h3>The experiments that matter now</h3>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Hypothesis</th><th>Test</th><th>Success signal</th><th class="n">Now</th><th>Next</th></tr></thead>
+<tbody>
+<tr><td>The 10 modules are the product</td><td>Build all 10; run the first cohort</td><td>60% complete 10 modules and one assignment</td><td class="n">0 built</td><td>Build Iteration 1</td></tr>
+<tr><td>People will pay £30–35 for a session</td><td>2 sessions after the modules</td><td>8+ paid seats and 30% repeat</td><td class="n">11 paid once</td><td>2 sessions</td></tr>
+<tr><td>$1 filters serious people</td><td>14-day paid Starter</td><td>Payment and a completed first action</td><td class="n">5 × $1</td><td>Track the journey</td></tr>
+<tr><td>YouTube can feed Skool</td><td>Reverse response series + HyperFrames</td><td>400 average views, 2% view → join</td><td class="n">222 average</td><td>Iteration 1</td></tr>
+<tr><td>Pilots will raise pilots</td><td>Ask first 3 believers; pilot kit</td><td>1 active pilot from 3; 3 by iteration 2</td><td class="n">1 offered</td><td>Onboard the first</td></tr>
+<tr><td>Companies will buy workshops</td><td>Pilots sell 2 proposals</td><td>1 paid workshop; founder gets a day out of IR35</td><td class="n">0</td><td>Ask every guest</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>The iteration log</h3><p>Every 4–6 weeks, write down: the hypothesis, the content/offer change, the response, the decision, and what you will stop. Two or three clear learnings per iteration is enough. The output is validated learning, not a revenue forecast.</p></div>
+<div class="card"><h3>The commitment</h3><p>You have said you have no other course of action than setting up a business. That is a real constraint and a real motivation. It is not a reason to skip the evidence: the commitment is to <b>keep iterating</b>, not to defend a plan that is not working.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>8. YouTube, HyperFrames and the flywheel</h2>
+<p>The flywheel is the audience engine: YouTube creates attention, Skool collects the paid/validation cohort and feedback, the 10 modules and pilots create proof, and the proof creates more YouTube. <span class="tag assume">assumption</span></p>
+<div class="flow">
+<div><b>1. YouTube</b>Reverse response: one desired response and one CTA per video.</div>
+<div><b>2. Audience</b>Views, followers, DMs, LinkedIn; news-cycle hooks plus evergreen builds.</div>
+<div><b>3. Skool</b>$1 filter, community, assignments and feedback.</div>
+<div><b>4. Curriculum</b>10 modules; better sessions; member wins.</div>
+<div><b>5. Pilots + VRMs</b>Pilots raise pilots; VRMs take VIPs; case studies.</div>
+<div><b>6. More proof</b>Case studies and data feed the next videos.</div>
+</div>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>YouTube facts</th><th class="n">Value</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Listed videos in the sample</td><td class="n">30 of 41</td><td>Not the whole channel; the rest are unmeasured here.</td></tr>
+<tr><td>Views in the sample</td><td class="n">6,676</td><td>Small relative to LinkedIn’s 30k, but it is public proof.</td></tr>
+<tr><td>Average views per video</td><td class="n">222.5</td><td>At 1–2% view → join, about 9–18 members a month at current cadence.</td></tr>
+<tr><td>Comments</td><td class="n">42</td><td>0.63%; YouTube is broadcast, not the community.</td></tr>
+<tr><td>Top video</td><td class="n">602</td><td>Career/build topics beat celebrity/news.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="card"><h3>Reverse response marketing</h3><p>Start with the response: a $1 Starter, a pilot application, a class booking or a workshop enquiry. Then work backwards: proof → mechanism → hook → CTA. One video, one response. The news cycle gives you timely hooks; the evergreen builds give you shelf life. Bandwidth is the constraint; HyperFrames and an editor are the leverage.</p></div>
+<div class="card"><h3>HyperFrames is a tool, not the strategy</h3><p>Use it to turn HTML/CSS scenes into video, reuse the report and lessons, and target <b>1–2 hours of your time per video</b>. Write a <b>video production spec</b>: hook, proof, one CTA, length, captions, thumbnail, publish time. Learn from every video; do not produce generic volume. <span class="tag assume">assumption</span></p></div>
+</div>
+<h3>Video production sub-calculator</h3>
+<div class="calc">
+<div>
+<label>Long videos per week<input id="vc-long" type="number" min="0" step="0.5" value="1"></label>
+<label>Shorts per week<input id="vc-short" type="number" min="0" step="1" value="2"></label>
+<label>Your hours per long video<input id="vc-hours-long" type="number" min="0" step="0.25" value="2"></label>
+<label>Your hours per Short<input id="vc-hours-short" type="number" min="0" step="0.25" value="0.5"></label>
+<label>Editor cost per long video (£)<input id="vc-editor" type="number" min="0" step="5" value="50"></label>
+<label>HyperFrames / tools per month (£)<input id="vc-tools" type="number" min="0" step="5" value="0"></label>
+<label>Views per long video<input id="vc-views" type="number" min="0" step="10" value="400"></label>
+<label>View → join (%)<input id="vc-join" type="number" min="0" step="0.1" value="2"></label>
+</div>
+<div class="out" id="vc-out" aria-live="polite"></div>
+</div>
+<p class="small">The calculator uses your inputs only. Views and join rates are assumptions until measured. Shorts views are not included; add them when you have the data.</p>
+<div class="warnbox"><p><b>Cost check:</b> HyperFrames pricing is not in this model. Budget £0–£100 a month until confirmed. The test is not “can we make more videos?” It is “does the response rate improve enough to justify the tool and the hours?” <span class="tag assume">assumption</span></p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<h2>9. Validation scorecard: iterations, not a calendar</h2>
+<p>These are iteration targets, not a fixed 90-day gate. If YouTube takes longer, the timeline moves. Count the attempts, not just the wins. <span class="tag assume">assumption</span></p>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Metric</th><th class="n">Now</th><th class="n">Iteration 1</th><th class="n">Iteration 2</th><th class="n">Iteration 3</th></tr></thead>
+<tbody>
+<tr><td>10 modules built</td><td class="n">0</td><td class="n">10</td><td class="n">10</td><td class="n">10 + revision</td></tr>
+<tr><td>Assignments / interviews</td><td class="n">Started</td><td class="n">20</td><td class="n">40</td><td class="n">80</td></tr>
+<tr><td>Paid class seats</td><td class="n">11 once</td><td class="n">22</td><td class="n">36</td><td class="n">72</td></tr>
+<tr><td>Repeat attendees</td><td class="n">Not measured</td><td class="n">Measure</td><td class="n">30%</td><td class="n">40%</td></tr>
+<tr><td>Community members</td><td class="n">55</td><td class="n">100</td><td class="n">150</td><td class="n">400–600 later</td></tr>
+<tr><td>$1 payers</td><td class="n">5</td><td class="n">20</td><td class="n">40</td><td class="n">80</td></tr>
+<tr><td>Pilot conversations / active</td><td class="n">1 of 3</td><td class="n">3 / 1</td><td class="n">6 / 3</td><td class="n">20 / 10</td></tr>
+<tr><td>VRMs</td><td class="n">0</td><td class="n">1 candidate</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td>YouTube average views</td><td class="n">222</td><td class="n">300</td><td class="n">400</td><td class="n">500</td></tr>
+<tr><td>View → join</td><td class="n">Not measured</td><td class="n">Measure</td><td class="n">2%</td><td class="n">2%</td></tr>
+<tr><td>Workshops</td><td class="n">0</td><td class="n">1 proposal</td><td class="n">1 paid</td><td class="n">2 paid</td></tr>
+<tr><td>Your work hours</td><td class="n">~10/week</td><td class="n">≤10/week</td><td class="n">≤10/week</td><td class="n">≤10/week</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><b>400–600 members is a later range, not a promise.</b> It depends on how many iterations the flywheel gives you, how many pilots raise pilots, and how much of the audience converts through the 10 modules. At 5–10% Premium conversion, 400–600 members is 20–60 Premium; the pilot share changes the founder’s take. Do not use it as a fixed 12-month target.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>10. Risks in the network-first phase</h2>
+<div class="scroll">
+<table class="report-table">
+<thead><tr><th>Risk</th><th>What it looks like</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td><b>$1 is too weak a filter</b></td><td>Many $1 members, few complete the modules; support work with 40% Skool fees.</td><td>Keep $1 as a paid signal; make the first action small; track the journey, not the revenue; test $9 if needed.</td></tr>
+<tr><td><b>VRMs demand more value</b></td><td>The pilot/VRM share rises faster than the network’s volume; founder margin disappears.</td><td>Agree increments together; tie increases to audience, delivery and QA; review every quarter; keep the flywheel working.</td></tr>
+<tr><td><b>HyperFrames quantity trap</b></td><td>More videos, same views, generic output.</td><td>Video production spec; one response per video; kill formats after four attempts; learn from each.</td></tr>
+<tr><td><b>Hooks overpromise</b></td><td>The video promises more than the community can deliver.</td><td>The founder owns the promise; proof before hook; video production is the main action; no income guarantees.</td></tr>
+<tr><td><b>IR35 / side-gig load</b></td><td>Contract demands, Reading travel, family load and Delivery Pilot collide.</td><td>10h/week ceiling; 5.8h family buffer; no city expansion; protect the Reading week; contract review. <b>Not legal or tax advice.</b></td></tr>
+<tr><td><b>Bots and LinkedIn terms</b></td><td>Automation grows followers but risks account restrictions or low-quality outreach.</td><td>Assistive, compliant automation; human review; measure replies and joins, not connection count.</td></tr>
+<tr><td><b>Pilot / franchise quality</b></td><td>Pilots deliver uneven sessions; the brand suffers; pilots leave with the audience.</td><td>10 modules, pilot certification, QA, written pilot agreement, VRM selection, clear audience attribution.</td></tr>
+<tr><td><b>Survivorship bias</b></td><td>You remember the 602-view video, not the 11-view ones; the plan looks better than the evidence.</td><td>Iteration log; count attempts and failures; report median, not just top performers.</td></tr>
+<tr><td><b>Partner claims</b></td><td>“Claude/Anthropic partner” implies an official relationship that does not exist.</td><td>External companies such as Baris are referral/network partners; use plain naming; no logos without permission. <b>Not legal advice.</b></td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="band soft" id="plan"><div class="in">
+<h2>11. The next iterations</h2>
+<ol class="plan-list">
+<li><div class="step">1</div><div><h3>Build the 10 modules before booking more sessions</h3><p><b>Iteration 1, Jan–Mar 2027.</b> The first session showed the gap. Write the 10 module sections, one assignment each, and record the cohort in Skool. Run the first cohort with the $1 validation group. This is the product; do not scale sessions without it.</p><p class="small">Why first: the first paid session exposed the missing curriculum. More sessions without the modules repeat the same mistake.</p></div></li>
+<li><div class="step">2</div><div><h3>Run 2 paid sessions after the modules</h3><p><b>Iteration 1.</b> Two sessions at £35, 11 seats, with the first pilot shadowing and then leading. Record the classes to train other trainers. Target 22 paid seats and 30% repeat intent. If a session does not fill, run it online or postpone.</p><p class="small">Why second: it tests price, the modules and delivery together, without betting on a big venue.</p></div></li>
+<li><div class="step">3</div><div><h3>Onboard the first pilot and the first VRM candidate</h3><p><b>Iteration 1.</b> One of the first three believers offered; start there. Use the 40/60 split, a written pilot agreement, a shadowed session and a pilot kit. Identify a VRM candidate from the first cohort's assignments. Do not recruit 10 pilots yet.</p><p class="small">Why third: one working pilot is proof; ten unfilled pilots are overhead. The 40/60 → 80/20 ladder is the incentive.</p></div></li>
+<li><div class="step">4</div><div><h3>Run the YouTube flywheel for one iteration</h3><p><b>Iteration 1–2.</b> One long video and two Shorts a week, one response per video, HyperFrames/editor. Target 300–400 average views and measure view → join. Use the news cycle when it fits; keep evergreen build videos. Log every attempt.</p><p class="small">Why fourth: YouTube is the scalable audience engine, but it is news-cycle dependent and bandwidth-limited. One iteration gives you a real response rate.</p></div></li>
+<li><div class="step">5</div><div><h3>Sell one meaningful workshop and one enterprise/bootcamp conversation</h3><p><b>Iteration 2.</b> A workshop should be meaningful enough to give the founder a day out of the IR35 role. Pilot-sourced; £800; one paid. Ask every class guest and every pilot's network. Explore bootcamps and enterprise bulk delivery through pilots, not founder cold sales.</p><p class="small">Why fifth: it tests the higher-value B2B path and the founder's day-break goal, without adding another city.</p></div></li>
+</ol>
+<div class="grid2">
+<div class="card"><h3>Iteration 1 targets</h3><ul class="small">
+<li>10 modules built and recorded.</li>
+<li>2 paid sessions, 22 seats.</li>
+<li>1 active pilot; 1 VRM candidate.</li>
+<li>20 assignments/interviews.</li>
+<li>300–400 average YouTube views.</li>
+<li>100 community members.</li>
+</ul></div>
+<div class="card"><h3>What not to do yet</h3><ul class="small">
+<li>Do not add Oxford, London or Reading.</li>
+<li>Do not recruit 10 pilots before 1 works.</li>
+<li>Do not launch a $99 VIP at scale.</li>
+<li>Do not chase 400–600 members on a calendar.</li>
+<li>Do not let the family buffer become work time.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sources and method</h2>
+<ul class="source-list small">
+<li><b>YouTube:</b> your channel report, 12 December 2026, page 1–30 of 41 videos: 6,676 views, 222.5 average, 42 comments, top video 602. <span class="tag my">my number</span></li>
+<li><b>Skool:</b> Hobby $9/month with 10% + $0.30 per payment; Pro $99/month with 2.9% + $0.30. Checked December 2026. <a href="https://www.skool.com/pricing">skool.com/pricing</a> and <a href="https://revenuegeeks.com/software/skool/pricing">RevenueGeeks</a>.</li>
+<li><b>Market prices:</b> median $39/month across 868 Skool listings (September 2026); AI communities median $67/month, from <a href="https://aifunnelinsider.com/skool-community-price-index/">AI Funnel Insider</a>. <span class="tag bench">benchmark</span></li>
+<li><b>Tool costs:</b> Gemini £20, Claude £20, DeepSeek £20, Railway £20, Fly.io £20, Skool £6.75. <span class="tag my">my number</span> Confirm current pricing.</li>
+<li><b>£525 inside-IR35 contract:</b> read as a day rate; correct if it is weekly or monthly. <span class="tag assume">assumption</span></li>
+<li><b>Dates, splits, 10-module titles, conversion rates, video costs and iteration targets:</b> estimates to validate. <span class="tag assume">assumption</span></li>
+</ul>
+<p class="mute">This is a business analysis, not legal, tax, insurance or investment advice. Verify the contract, tax position, insurance, pilot terms and trademark use with a qualified professional before acting.</p>
+<p class="small">To annotate the next revision, use the <a href="review-v4.html">v4 workspace</a>. It currently loads the v3 model; a v5 workspace can be produced next.</p>
+</div></section>
+</main>
+<footer class="band soft"><div class="in pager"><a href="review-v4.html">← Version 4 workspace</a><a href="review.html">All versions →</a></div></footer>
+<script>
+{
+  // Activity tracker
+  const rows = [
+    ['Build the 10 modules', '4h', ''],
+    ['Customer interviews / assignments', '4', ''],
+    ['YouTube long video', '1', ''],
+    ['Shorts', '2', ''],
+    ['HyperFrames / video production', '2', ''],
+    ['LinkedIn posts', '5', ''],
+    ['Bot / automation', '2h', ''],
+    ['Community posts / feedback', '3', ''],
+    ['Paid session', '0.25', ''],
+    ['Pilot / VRM conversations', '2', ''],
+    ['Assignment reviews', '2', ''],
+    ['Admin', '2h', '']
+  ];
+  const body = document.querySelector('#tracker tbody');
+  const key = 'dp-review-v5-tracker';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  body.innerHTML = rows.map(([name, target], i) => `
+    <tr>
+      <td>${name}</td>
+      <td>${target}</td>
+      <td><input type="number" min="0" step="any" data-i="${i}" data-k="actual" value="${saved[i]?.actual ?? ''}" aria-label="Actual for ${name}"></td>
+      <td><input type="text" data-i="${i}" data-k="note" value="${(saved[i]?.note || '').replace(/"/g,'&quot;')}" aria-label="Note for ${name}"></td>
+    </tr>`).join('');
+  const store = () => {
+    const next = {};
+    body.querySelectorAll('input').forEach(input => {
+      const i = input.dataset.i;
+      next[i] = next[i] || {};
+      next[i][input.dataset.k] = input.value;
+    });
+    saved = next;
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch (e) {}
+  };
+  body.addEventListener('input', store);
+  document.getElementById('t-reset').addEventListener('click', () => {
+    body.querySelectorAll('input[data-k="actual"]').forEach(input => input.value = '');
+    store();
+    document.getElementById('t-status').textContent = 'Actuals cleared.';
+    setTimeout(() => document.getElementById('t-status').textContent = '', 2500);
+  });
+  document.getElementById('t-copy').addEventListener('click', async () => {
+    const lines = [['Activity', 'Target/week', 'This week', 'Notes'].join('\t')];
+    body.querySelectorAll('tr').forEach(row => {
+      const cells = [...row.querySelectorAll('td')];
+      lines.push([cells[0].textContent, cells[1].textContent, row.querySelector('[data-k="actual"]').value, row.querySelector('[data-k="note"]').value].join('\t'));
+    });
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById('t-status').textContent = 'Tracker copied.';
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = text; area.style.position = 'fixed'; area.style.top = '-1000px';
+      document.body.appendChild(area); area.select();
+      try { document.execCommand('copy'); document.getElementById('t-status').textContent = 'Tracker copied.'; }
+      catch (e2) { document.getElementById('t-status').textContent = 'Copy blocked.'; }
+      area.remove();
+    }
+    setTimeout(() => document.getElementById('t-status').textContent = '', 3000);
+  });
+
+  // Video sub-calculator
+  const $ = id => document.getElementById(id);
+  const money = value => '£' + Number(value).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  const calc = () => {
+    const long = Math.max(0, Number($('vc-long').value) || 0);
+    const short = Math.max(0, Number($('vc-short').value) || 0);
+    const hl = Math.max(0, Number($('vc-hours-long').value) || 0);
+    const hs = Math.max(0, Number($('vc-hours-short').value) || 0);
+    const editor = Math.max(0, Number($('vc-editor').value) || 0);
+    const tools = Math.max(0, Number($('vc-tools').value) || 0);
+    const views = Math.max(0, Number($('vc-views').value) || 0);
+    const join = Math.max(0, Number($('vc-join').value) || 0);
+    const longMonth = long * 4.33;
+    const shortMonth = short * 4.33;
+    const hours = longMonth * hl + shortMonth * hs;
+    const cash = longMonth * editor + tools;
+    const monthlyViews = longMonth * views;
+    const joins = monthlyViews * join / 100;
+    $('vc-out').innerHTML = [
+      ['Long videos / month', longMonth.toFixed(1)],
+      ['Shorts / month', shortMonth.toFixed(1)],
+      ['Your hours / month', hours.toFixed(1) + 'h'],
+      ['Cash / month', money(cash)],
+      ['Long-video views / month', Math.round(monthlyViews).toLocaleString('en-GB')],
+      ['Joins / month at ' + join + '%', joins.toFixed(1)],
+      ['Cost per join', joins > 0 ? money(cash / joins) : '—']
+    ].map(([label, value]) => `<p><span>${label}</span><b>${value}</b></p>`).join('');
+  };
+  ['vc-long','vc-short','vc-hours-long','vc-hours-short','vc-editor','vc-tools','vc-views','vc-join'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+</body>
+</html>
